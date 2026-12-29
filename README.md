@@ -16,9 +16,16 @@ Plain HTML, CSS and JavaScript. No build step, so Vercel can serve it as it is.
 - WhatsApp: Ibrahim 96599163152, Fakhruddin 96597670841
 - Work on your own branch. Do not edit the same section at the same time.
 
-## Ownership (edit this)
-- Taher: home page, cart
-- Mohammed: product pages (360 view later), footer
+## Ownership
+- Taher: `index.html` (home page, cart, footer), `reels.json`, `reviews.json`
+- Mohammed: `product.js` and `product.css` (the product page, 360 view later), `products.json` photos
+- Do not edit the other person's files. If you need a change there, ask them.
+
+## How the home page is built
+Order: hero, best sellers, promise, shop by category, collection, video strip, customer reviews, visit us, footer.
+- Videos: add entries to `reels.json` (put the files in `video/`, small phone-size mp4 plus a jpg poster)
+- Reviews: add real customer reviews to `reviews.json` as `{"name":"...","text":"...","stars":5}`. Never invent reviews.
+- Product page hooks in `product.js`: `showP(id)` draws the page, `route()` opens it from the `#p-<id>` link. It uses the globals `all` (products), `link(p)` (WhatsApp link) and `openC`.
 
 ## Run locally
 Open a terminal in this folder and run `python3 -m http.server 8000`, then open http://localhost:8000
