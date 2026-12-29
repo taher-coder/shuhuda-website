@@ -1,4 +1,4 @@
-# Shuhuda Jewellery website
+# Shuhada Jewellery website
 
 Mobile-first dark and gold jewellery shop site for the Shuhada Co-op Mall store, Kuwait.
 Plain HTML, CSS and JavaScript. No build step, so Vercel can serve it as it is.

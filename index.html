@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shuhuda Jewellery</title>
+<title>Shuhada Jewellery</title>
 <meta name="claude:search" content="A mobile-first dark jewellery shop website with gold accents and many animations: animated hero, swipeable featured pieces, tap-to-filter product grid with show more, sticky WhatsApp bar. Built for 120 to 150 products. Sample products are placeholders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,6 +255,28 @@ footer{font-size:11px;padding:20px 16px}
 .rev.first b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold2);margin-bottom:6px}
 .rev.first .btn{margin-top:12px;min-height:38px;font-size:13px}
 .visit .map{margin-top:12px;min-height:40px;font-size:14px}
+
+.logo.anim{display:inline-flex;font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;letter-spacing:.2em;line-height:1;color:var(--ink)}
+.logo.anim .lt{display:inline-block;opacity:0;transform:translateY(60%) rotate(8deg);animation:lrise .9s var(--ease) calc(.15s + var(--i)*.09s) forwards,lwave 4.8s ease-in-out calc(1.6s + var(--i)*.14s) infinite}
+@keyframes lrise{to{opacity:1;transform:none}}
+@keyframes lwave{0%,70%,100%{color:var(--ink);text-shadow:none;transform:none}35%{color:var(--gold2);text-shadow:0 0 14px rgba(217,182,107,.75);transform:translateY(-2px)}}
+.logo.anim::after{content:"";align-self:flex-end;width:5px;height:5px;margin:0 0 3px 4px;border-radius:50%;background:var(--gold);opacity:0;animation:lrise .5s 1.2s forwards}
+.ft .logo{letter-spacing:.24em;font-size:26px}
+.hr{gap:6px}
+.burger{border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;animation:none}
+.burger i{display:block;width:18px;height:2px;border-radius:2px;background:#1a140a;transition:transform .35s var(--ease),opacity .25s}
+.burger.open i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu{position:fixed;top:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:58;padding:72px 20px 22px;background:rgba(14,12,10,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);border-radius:0 0 22px 22px;transform:translateY(-105%);transition:transform .55s var(--ease);visibility:hidden}
+.menu.on{transform:none;visibility:visible}
+.menu a:not(.btn){display:block;font-family:'Cormorant Garamond',serif;font-size:28px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .5s var(--ease),color .2s}
+.menu.on a:not(.btn){opacity:1;transform:none;transition-delay:calc(var(--k)*.05s + .15s)}
+.menu a:not(.btn):active{color:var(--gold2)}
+.menu .btn{margin-top:18px}
+.mov{position:fixed;inset:0;z-index:57;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .4s}
+.mov.on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.logo.anim .lt,.logo.anim::after{opacity:1;transform:none}.menu a:not(.btn){opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.hero h1 .ln>span{transform:none}.arch,.eyebrow,.lead,.cta{opacity:1}}
 </style>
 <link rel="stylesheet" href="product.css">
@@ -263,9 +285,11 @@ footer{font-size:11px;padding:20px 16px}
 <div id="bar"></div>
 <canvas id="dust"></canvas>
 
-<header id="hd"><a class="logo" href="#top">Shuhuda<span>.</span></a>
-<div class="hr"><button class="hwa cartbtn" id="cartbtn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><b id="cnum">0</b></button><a class="hwa" href="https://wa.me/96599163152" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.800 1.2-.5.100-1.1.1-1.800-.1-.4-.1-.9-.3-1.600-.6-2.800-1.2-4.600-4-4.700-4.200-.1-.2-1.1-1.500-1.1-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.300 0 .5l-.3.4-.4.4c-.1.1-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.2 1 2.100 1.400 2.400 1.500.3.100.5.100.6-.1l.9-1.1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.2.1.800-.1 1.400z"/></svg></a></div></header>
+<header id="hd"><a class="logo anim" href="#top" aria-label="Shuhada"><span class="lt" style="--i:0">S</span><span class="lt" style="--i:1">H</span><span class="lt" style="--i:2">U</span><span class="lt" style="--i:3">H</span><span class="lt" style="--i:4">A</span><span class="lt" style="--i:5">D</span><span class="lt" style="--i:6">A</span></a>
+<div class="hr"><button class="hwa cartbtn" id="cartbtn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><b id="cnum">0</b></button><a class="hwa" href="https://wa.me/96599163152" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.800 1.2-.5.100-1.1.1-1.800-.1-.4-.1-.9-.3-1.600-.6-2.800-1.2-4.600-4-4.700-4.200-.1-.2-1.1-1.500-1.1-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.300 0 .5l-.3.4-.4.4c-.1.1-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.2 1 2.100 1.400 2.400 1.500.3.100.5.100.6-.1l.9-1.1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.2.1.800-.1 1.400z"/></svg></a><button class="hwa burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></header>
 
+<nav class="menu" id="menu" aria-label="Menu"><a href="#top">Home</a><a href="#featured">Best sellers</a><a href="#cats">Shop by category</a><a href="#collection">Collection</a><a href="#reels">Videos</a><a href="#reviews">Reviews</a><a href="#visit">Visit us</a><a class="btn" href="https://wa.me/96599163152" target="_blank" rel="noopener">Chat on WhatsApp</a></nav>
+<div class="mov" id="mov"></div>
 <main id="top">
 <section class="hero">
 <div class="arch"><div class="frame"><img src="img/heart.jpg" alt="Gold necklace with rose stones"></div></div>
@@ -318,13 +342,13 @@ footer{font-size:11px;padding:20px 16px}
 </div>
 </section>
 </main>
-<footer class="ft"><a class="logo" href="#top">Shuhuda<span>.</span></a><p class="tg">Jewellery that keeps its shine.</p>
+<footer class="ft"><a class="logo" href="#top" aria-label="Shuhada">SHUHADA</a><p class="tg">Jewellery that keeps its shine.</p>
 <div class="soc"><a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://wa.me/96599163152" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.800 1.2-.5.100-1.1.1-1.800-.1-.4-.1-.9-.3-1.600-.6-2.800-1.2-4.600-4-4.700-4.200-.1-.2-1.1-1.500-1.1-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.300 0 .5l-.3.4-.4.4c-.1.1-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.2 1 2.100 1.400 2.400 1.500.3.100.5.100.6-.1l.9-1.1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.2.1.800-.1 1.400z"/></svg></a></div>
 <nav class="fl"><a href="#cats">Shop</a><a href="#featured">Best sellers</a><a href="#reels">Videos</a><a href="#reviews">Reviews</a><a href="#visit">Visit us</a></nav>
 <div class="fa"><b>Shuhada Co-op Mall</b>Kuwait<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Shuhada+Co-op+Mall+Kuwait" target="_blank" rel="noopener">Get directions</a></div>
 <div class="fn"><a href="tel:+96599163152">Ibrahim · 9916 3152</a><a href="tel:+96597670841">Fakhruddin · 9767 0841</a></div>
 <p class="tl">Colour that stays · Gift-ready packing</p>
-<p class="cp">© Shuhuda Jewellery · Built by TRAGENCY · Demo site, sample products shown</p></footer>
+<p class="cp">© Shuhada Jewellery · Built by TRAGENCY · Demo site, sample products shown</p></footer>
 
 <div class="dock" id="dock"><a class="btn" href="https://wa.me/96599163152" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
 
@@ -398,6 +422,15 @@ fetch('reviews.json').then(r=>r.json()).then(list=>{
  const first=`<div class="rev first"><b>Be our next review</b><p style="color:var(--mute)">Bought from us? Tell us how it went.</p><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi, I would like to share a review about my purchase.')}" target="_blank" rel="noopener">Send your review</a></div>`;
  row.innerHTML=list.map(r=>`<div class="rev"><div class="st">${'★'.repeat(r.stars||5)}</div><p>${r.text}</p><small>${r.name}</small></div>`).join('')+first;
 }).catch(()=>{document.getElementById('reviews').style.display='none'});
+
+/* navbar menu */
+(()=>{const b=document.getElementById('burger'),m=document.getElementById('menu'),o=document.getElementById('mov');
+ m.querySelectorAll('a:not(.btn)').forEach((a,i)=>a.style.setProperty('--k',i));
+ const set=v=>{b.classList.toggle('open',v);b.setAttribute('aria-expanded',v);m.classList.toggle('on',v);o.classList.toggle('on',v)};
+ b.onclick=()=>set(!m.classList.contains('on'));o.onclick=()=>set(false);m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+ addEventListener('scroll',()=>{if(m.classList.contains('on'))set(false)},{passive:true});
+})();
 more.addEventListener('click',()=>{shown+=10;render(false)});
 (()=>{if(reduce)return;
  const cv=document.getElementById('dust'),cx=cv.getContext('2d');let W,H,dpr=Math.min(devicePixelRatio||1,2);
