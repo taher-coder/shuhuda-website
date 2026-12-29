@@ -316,6 +316,33 @@ body:has(.pp.on) #pcart{display:grid}
 #pcart.has b{transform:scale(1)}#pcart.bump{animation:bump .5s var(--ease)}
 .fly{position:fixed;z-index:200;pointer-events:none;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 2px var(--gold);will-change:transform,opacity}
 .fly img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* offer strip above the navbar */
+.offbar{position:sticky;top:0;z-index:61;height:28px;overflow:hidden;background:linear-gradient(90deg,#b8913f,#f1d89b,#b8913f);color:#1a140a;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center}
+.offbar .ot{display:flex;gap:34px;white-space:nowrap;animation:otick 22s linear infinite;padding-left:20px}
+.offbar .ot span::before{content:"✦";margin-right:10px;opacity:.6}
+@keyframes otick{to{transform:translateX(-50%)}}
+header{top:28px!important}.menu{padding-top:100px!important}
+/* offers section */
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.of{position:relative;border:1px solid var(--line);border-radius:18px;padding:16px 14px;background:linear-gradient(160deg,rgba(217,182,107,.12),rgba(217,182,107,.02));overflow:hidden}
+.of b{display:block;font:600 26px 'Cormorant Garamond',serif;color:var(--gold2);line-height:1}
+.of span{display:block;font-size:12px;color:var(--mute);margin-top:6px}
+.of.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.of::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(241,216,155,.18) 50%,transparent 60%);transform:translateX(-100%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.coupon{border:1.5px dashed var(--gold);border-radius:18px;padding:14px;margin:12px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coupon small{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.coupon code{font:600 20px Inter,sans-serif;color:var(--gold2);letter-spacing:.08em}
+.coupon span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.cpy{background:var(--gold);color:#1a140a;border:0;border-radius:999px;padding:9px 14px;font:600 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+/* cart offers + coupon */
+.cprog{font-size:12px;color:var(--gold2);background:rgba(217,182,107,.1);border-radius:10px;padding:8px 10px;margin-bottom:8px;text-align:center}
+.cbox{display:flex;gap:6px;margin-bottom:6px}.cbox input{flex:1;min-width:0;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:9px 14px;font:500 13px Inter,sans-serif;text-transform:uppercase}
+.cmsg{font-size:11.5px;min-height:15px;margin-bottom:6px;color:var(--mute)}.cmsg.ok{color:#9fd59a}.cmsg.no{color:#e59a8a}
+.pxoffer{margin:14px 0 12px;border:1.5px dashed var(--gold);border-radius:16px;padding:12px 14px}
+.pxoffer .ol{font-size:12px;color:var(--gold2);margin-bottom:8px}.pxoffer .ol b{color:var(--ink)}
+.pxoffer .cl{display:flex;align-items:center;justify-content:space-between;gap:8px}.pxoffer code{font:600 16px Inter,sans-serif;color:var(--gold2);letter-spacing:.08em}.pxoffer small{display:block;font-size:11px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.hero h1 .ln>span{transform:none}.arch,.eyebrow,.lead,.cta{opacity:1}}
 </style>
 <link rel="stylesheet" href="product.css">
@@ -324,12 +351,13 @@ body:has(.pp.on) #pcart{display:grid}
 <div id="bar"></div>
 <canvas id="dust"></canvas>
 
+<div class="offbar" aria-label="Offers"><div class="ot"><span>Buy 2 · save 15%</span><span>Buy 3 · save 25%</span><span>Free delivery on 2+ pieces</span><span>Code WELCOME10 · 10% off first order</span><span>Buy 2 · save 15%</span><span>Buy 3 · save 25%</span><span>Free delivery on 2+ pieces</span><span>Code WELCOME10 · 10% off first order</span></div></div>
 <header id="hd"><a class="logo anim" href="#top" aria-label="Shuhada"><span class="lt" style="--i:0">S</span><span class="lt" style="--i:1">H</span><span class="lt" style="--i:2">U</span><span class="lt" style="--i:3">H</span><span class="lt" style="--i:4">A</span><span class="lt" style="--i:5">D</span><span class="lt" style="--i:6">A</span></a>
 <div class="hr"><button class="hwa cartbtn" id="cartbtn" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><b id="cnum">0</b></button><a class="hwa" href="https://wa.me/96599163152" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.800 1.2-.5.100-1.1.1-1.800-.1-.4-.1-.9-.3-1.600-.6-2.800-1.2-4.600-4-4.700-4.200-.1-.2-1.1-1.500-1.1-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.300 0 .5l-.3.4-.4.4c-.1.1-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.2 1 2.100 1.400 2.400 1.500.3.100.5.100.6-.1l.9-1.1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.2.1.800-.1 1.400z"/></svg></a><button class="hwa burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></header>
 <button class="hwa cartbtn" id="pcart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><b id="pnum">0</b></button>
 
 
-<nav class="menu" id="menu" aria-label="Menu"><a href="#top">Home</a><a href="#featured">Best sellers</a><a href="#cats">Shop by category</a><a href="#collection">Collection</a><a href="#reels">Videos</a><a href="#reviews">Reviews</a><a href="#visit">Visit us</a><a class="btn" href="https://wa.me/96599163152" target="_blank" rel="noopener">Chat on WhatsApp</a></nav>
+<nav class="menu" id="menu" aria-label="Menu"><a href="#top">Home</a><a href="#featured">Best sellers</a><a href="#offers">Offers</a><a href="#cats">Shop by category</a><a href="#collection">Collection</a><a href="#reels">Videos</a><a href="#reviews">Reviews</a><a href="#visit">Visit us</a><a class="btn" href="https://wa.me/96599163152" target="_blank" rel="noopener">Chat on WhatsApp</a></nav>
 <div class="mov" id="mov"></div>
 <main id="top">
 <section class="hero">
@@ -348,6 +376,10 @@ body:has(.pp.on) #pcart{display:grid}
 <p class="swipe">Swipe <b>→</b></p>
 <div class="snap" id="feat"></div>
 <div class="dots" id="dots"></div>
+</section>
+<section class="sec" id="offers"><h2 class="rv">Offers</h2><p class="sub rv">Mix any pieces. Offers apply when you order.</p>
+<div class="offers rv"><div class="of"><b>15% off</b><span>When you buy 2 pieces</span></div><div class="of"><b>25% off</b><span>When you buy 3 or more</span></div><div class="of wide"><div><b>Free delivery</b><span>On orders of 2 pieces or more</span></div><i style="font-size:26px;font-style:normal">🚚</i></div></div>
+<div class="coupon rv"><div><small>Coupon</small><code>WELCOME10</code><span>Extra 10% off your first order</span></div><button class="cpy" data-code="WELCOME10">Copy code</button></div>
 </section>
 <section class="promise rv"><div class="pi"><i>✦</i><b>Colour that stays</b><span>Shine you can trust</span></div><div class="pi"><i>🎁</i><b>Gift ready</b><span>Packed with care</span></div><div class="pi"><i>💬</i><b>Easy order</b><span>Just message us</span></div></section>
 <section class="sec" id="cats"><h2 class="rv">Shop by category</h2><p class="sub rv">Pick a type to see the pieces.</p>
@@ -395,7 +427,7 @@ body:has(.pp.on) #pcart{display:grid}
 <div class="dock" id="dock"><a class="btn" href="https://wa.me/96599163152" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
 
 <div class="ov" id="ov"></div>
-<aside class="drawer" id="drawer" aria-label="Your cart"><div class="dh"><button id="close" aria-label="Back">← Back</button><h3>Your cart</h3><span style="width:50px"></span></div><div class="items" id="items"></div><div class="df" id="df"><div class="tot"><span>Pieces</span><b id="tq">0</b></div><button class="btn" id="checkout">Send order on WhatsApp</button><button class="cont" id="cont">Continue shopping</button><p class="fine">We reply with prices and confirm your order. No payment on this page.</p></div></aside>
+<aside class="drawer" id="drawer" aria-label="Your cart"><div class="dh"><button id="close" aria-label="Back">← Back</button><h3>Your cart</h3><span style="width:50px"></span></div><div class="items" id="items"></div><div class="df" id="df"><div class="cprog" id="cprog"></div><div class="cbox"><input id="cin" placeholder="Coupon code" autocomplete="off"><button class="cpy" id="capply">Apply</button></div><div class="cmsg" id="cmsg"></div><div class="tot"><span>Pieces</span><b id="tq">0</b></div><button class="btn" id="checkout">Send order on WhatsApp</button><button class="cont" id="cont">Continue shopping</button><p class="fine">We reply with prices and confirm your order. No payment on this page.</p></div></aside>
 <div class="toast" id="toast"></div>
 <section class="pp" id="pp" aria-label="Product"></section>
 <script>
@@ -432,7 +464,7 @@ const total=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 function paint(){const n=total();$('cnum').textContent=n;$('pnum').textContent=n;$('pcart').classList.toggle('has',n>0);cbtn.classList.toggle('has',n>0);$('tq').textContent=n;
  const ids=Object.keys(cart).filter(k=>all.some(p=>p.id===k));
  items.innerHTML=ids.length?ids.map(k=>{const p=all.find(x=>x.id===k);return `<div class="it"><img src="${p.img}" alt=""><div class="n">${p.name}<small>${p.cat}</small></div><div class="qty"><button data-m="${k}">−</button><span>${cart[k]}</span><button data-p="${k}">+</button></div></div>`}).join(''):'<p class="emptyc">Your cart is empty.<br>Tap "Add to cart" on any piece.</p>';
- $('checkout').style.display=ids.length?'':'none'}
+ $('checkout').style.display=ids.length?'':'none';offerLine()}
 const openC=v=>{drawer.classList.toggle('on',v);if(v)document.body.style.overflow='hidden';else if(!location.hash.startsWith('#p-'))document.body.style.overflow=''};
 cbtn.onclick=()=>{location.hash='cart'};$('pcart').onclick=()=>{location.hash='cart'};const back=()=>{history.length>1?history.back():(location.hash='')};$('close').onclick=back;$('cont').onclick=back;toast.onclick=()=>{location.hash='cart'};
 function fly(a,p,done){
@@ -457,6 +489,18 @@ function fly(a,p,done){
  ],{duration:850,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
  an.onfinish=()=>{el.remove();done()};an.oncancel=()=>{el.remove();done()};
 }
+
+const COUPONS={WELCOME10:'10% off your first order'};let coupon='';try{coupon=localStorage.getItem('shcoupon')||''}catch(e){}
+function offerNow(n){return n>=3?'25% off':n===2?'15% off':''}
+function offerLine(){const n=total();const o=offerNow(n);
+ $('cprog').innerHTML=n===0?'Buy 2 save 15% · Buy 3 save 25%':n===1?'Add 1 more piece to get <b>15% off</b> + free delivery':n===2?'<b>15% off</b> + free delivery unlocked · add 1 more for 25%':'<b>25% off</b> + free delivery unlocked ✦';
+ const c=$('cmsg');if(coupon){c.className='cmsg ok';c.textContent=coupon+' applied · '+COUPONS[coupon];$('cin').value=coupon}}
+$('capply').onclick=()=>{const v=$('cin').value.trim().toUpperCase(),c=$('cmsg');if(COUPONS[v]){coupon=v;try{localStorage.setItem('shcoupon',v)}catch(e){}c.className='cmsg ok';c.textContent=v+' applied · '+COUPONS[v]}else{coupon='';try{localStorage.removeItem('shcoupon')}catch(e){}c.className='cmsg no';c.textContent=v?'This code is not valid':'Enter a code'}};
+document.addEventListener('click',e=>{const b=e.target.closest('.cpy[data-code]');if(!b)return;const code=b.dataset.code;try{navigator.clipboard&&navigator.clipboard.writeText(code)}catch(er){}b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy code',1400);coupon=code;try{localStorage.setItem('shcoupon',code)}catch(er){}say('Code '+code+' saved for your order')});
+
+/* offers + coupon on the product (buying) page */
+const OFFER_HTML='<div class="pxoffer"><div class="ol">✦ Buy 2 <b>save 15%</b> · Buy 3 <b>save 25%</b> · Free delivery on 2+</div><div class="cl"><div><small>Coupon · 10% off first order</small><code>WELCOME10</code></div><button type="button" class="cpy" data-code="WELCOME10">Copy code</button></div></div>';
+new MutationObserver(()=>{const pp=$('pp');if(!pp)return;const b=pp.querySelector('.pxbuy,.pbody .add');if(b&&!pp.querySelector('.pxoffer'))b.insertAdjacentHTML('beforebegin',OFFER_HTML)}).observe($('pp'),{childList:true,subtree:true});
 let tt;function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
 document.addEventListener('click',e=>{
  const a=e.target.closest('.add');
@@ -468,7 +512,7 @@ document.addEventListener('click',e=>{
  if(pl){cart[pl.dataset.p]++;save();paint()}
 });
 $('checkout').onclick=()=>{const lines=Object.keys(cart).map(k=>{const p=all.find(x=>x.id===k);return p?`- ${p.name} x ${cart[k]}`:''}).filter(Boolean).join('\n');
- window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(`Hi, I would like to order these pieces from your website:\n${lines}\nPlease share the prices and how to get them.`),'_blank')};
+ window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(`Hi, I would like to order these pieces from your website:\n${lines}${offerNow(total())?`\nOffer: ${offerNow(total())} + free delivery`:''}${coupon?`\nCoupon: ${coupon}`:''}\nPlease share the prices and how to get them.`),'_blank')};
 
 document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;e.preventDefault();const b=document.querySelector(`#chips button[data-c="${t.dataset.cat}"]`);if(b)b.click();document.getElementById('collection').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
