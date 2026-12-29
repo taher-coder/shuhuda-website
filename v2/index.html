@@ -251,6 +251,22 @@ select{background:transparent;border:1px solid var(--line);padding:7px 10px;font
 .fly{position:fixed;z-index:110;pointer-events:none;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}.fly img{width:100%;height:100%;object-fit:cover}
 #view{min-height:60vh;animation:fade .5s var(--ease)}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+
+/* offer popup */
+.pop{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(28,26,23,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+.pop.on{opacity:1;pointer-events:auto}
+.popc{position:relative;background:var(--bg);width:min(760px,100%);display:grid;grid-template-columns:1fr;transform:translateY(24px) scale(.97);transition:transform .5s var(--ease);max-height:90vh;overflow:auto}
+.pop.on .popc{transform:none}
+.popc>img{width:100%;height:200px;object-fit:cover;object-position:center 30%}
+.popb{padding:28px 24px 26px;text-align:center}
+.popb small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.popb h2{font:400 44px/1 'Cormorant Garamond',serif;margin:8px 0 6px}.popb h2 i{font-style:italic}
+.popb p{color:var(--mute);font-size:14px;margin-bottom:18px}
+.popb input{width:100%;padding:13px 12px;border:1px solid var(--line);background:#fff;font:300 15px Jost;margin-bottom:10px;outline:none}
+.popcode{border:1.5px dashed var(--gold);padding:12px;font:500 20px Jost;letter-spacing:.2em;margin-bottom:12px;display:none}
+.popb .no{margin-top:12px;font-size:12px;color:var(--mute);text-decoration:underline}
+.popx{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(247,243,237,.9);display:grid;place-items:center;font-size:20px;z-index:2}
+@media(min-width:700px){.popc{grid-template-columns:1fr 1fr}.popc>img{height:100%;min-height:420px}.popb{padding:48px 36px;align-self:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -320,6 +336,11 @@ select{background:transparent;border:1px solid var(--line);padding:7px 10px;font
   <div class="fbot"><span>© 2026 SHUHADA. All rights reserved.</span><span>Prices in KWD · Demo store, sample products and prices</span></div>
  </div>
 </footer>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Offer">
+ <div class="popc"><button class="popx" id="popx" aria-label="Close">×</button><img src="./img/cat-earrings.jpg" alt="">
+  <div class="popb"><small>Welcome to SHUHADA</small><h2>Get <i>10%</i> off</h2><p>your first order when you join our list. New pieces and private offers, straight to you.</p>
+   <form id="popf"><input type="email" placeholder="Your email" required aria-label="Email"><div class="popcode" id="popcode">WELCOME10</div><button class="btn full" id="popbtn">Unlock my 10% off</button></form>
+   <button class="no" id="popno">No thanks</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -543,6 +564,16 @@ addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>10),{passive
 addEventListener('hashchange',route);
 /* announcement rotation */
 (()=>{const ps=[...$('ann').children];let i=0;if(reduce)return;setInterval(()=>{const a=ps[i];a.classList.remove('on');a.classList.add('off');i=(i+1)%ps.length;ps[i].classList.remove('off');ps[i].classList.add('on');setTimeout(()=>a.classList.remove('off'),700)},4000)})();
+
+/* offer popup: once per visitor, after 6 seconds, never on checkout */
+(()=>{const P_=$('pop');let seen=false;try{seen=localStorage.getItem('sh2pop')==='1'}catch(e){}
+ const shut=()=>{P_.classList.remove('on');document.body.style.overflow='';try{localStorage.setItem('sh2pop','1')}catch(e){}};
+ if(!seen)setTimeout(()=>{if(location.hash.startsWith('#/checkout')||document.querySelector('.dr.on,.srch.on'))return;P_.classList.add('on')},6000);
+ $('popx').onclick=shut;$('popno').onclick=shut;P_.onclick=e=>{if(e.target===P_)shut()};
+ $('popf').onsubmit=e=>{e.preventDefault();const b=$('popbtn');if(b.dataset.done){coupon='WELCOME10';save();shut();toast('WELCOME10 will be applied at checkout');return}
+  e.target.querySelector('input').style.display='none';$('popcode').style.display='block';b.textContent='Apply at checkout';b.dataset.done=1;try{navigator.clipboard&&navigator.clipboard.writeText('WELCOME10').catch(()=>{})}catch(er){}};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&P_.classList.contains('on'))shut()});
+})();
 fetch('../products.json').then(r=>r.json()).then(d=>{all=d.map(p=>Object.assign({},p,EXTRA[p.id]||{})).concat(ADD);paint();route()}).catch(()=>{$('view').innerHTML='<p class="empty">Could not load products.</p>'});
 </script>
 </body>
