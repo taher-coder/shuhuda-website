@@ -1,0 +1,11 @@
+[
+{"id":"p01","name":"Heart Rose Necklace","cat":"Necklaces","img":"img/heart.jpg","featured":true,"note":"Gold chain with rose-pink stones","sample":true},
+{"id":"p02","name":"Layered Gold Y Necklace","cat":"Necklaces","img":"img/neck_full.jpg","featured":true,"note":"Two layers with a pear drop","sample":true},
+{"id":"p03","name":"Gold Spiral Ring","cat":"Rings","img":"img/ring_gold.jpg","featured":true,"note":"Stacked bands with a pear stone","sample":true},
+{"id":"p04","name":"Pear Drop Pendant","cat":"Necklaces","img":"img/neck_pendant.jpg","note":"Delicate drop on a fine chain","sample":true},
+{"id":"p05","name":"Silver Stacked Ring","cat":"Rings","img":"img/ring_silver.jpg","note":"Sparkling silver bands","sample":true},
+{"id":"p06","name":"Gold Link Bracelet","cat":"Bracelets","img":"img/br_gold.jpg","note":"Rounded links, easy to wear","sample":true},
+{"id":"p07","name":"Crescent Bracelet","cat":"Bracelets","img":"img/br_cres.jpg","note":"Two-tone rose gold and silver","sample":true},
+{"id":"p08","name":"Silver Chain Bracelet","cat":"Bracelets","img":"img/br_chain.jpg","note":"Fine silver chain","sample":true},
+{"id":"p09","name":"Silver Link Bracelet","cat":"Bracelets","img":"img/br_silver.jpg","note":"Bright silver links","sample":true}
+]
