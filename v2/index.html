@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<title>SHUHADA | Gold Plated Jewellery in Kuwait</title>
+<meta name="description" content="SHUHADA — gold and silver plated jewellery, made for everyday. Necklaces, rings and bracelets with delivery across Kuwait.">
+<meta name="theme-color" content="#f7f3ed">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ed;--card:#efe9e0;--ink:#1c1a17;--mute:#6f6a62;--line:#e2dacd;--gold:#b08a4a;--sale:#9b3d2f;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.up{text-transform:uppercase;letter-spacing:.16em}
+h1,h2,h3{font-weight:400}
+.h2{font:500 15px Jost,sans-serif;text-transform:uppercase;letter-spacing:.22em;text-align:center}
+.serif{font-family:'Cormorant Garamond',serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--bg);padding:14px 30px;font:500 12px Jost,sans-serif;text-transform:uppercase;letter-spacing:.2em;transition:background .3s,color .3s}
+.btn:hover{background:var(--gold)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
+.btn.light{background:var(--bg);color:var(--ink)}.btn.light:hover{background:var(--ink);color:var(--bg)}
+.btn.full{width:100%}
+.link{font-size:12px;text-transform:uppercase;letter-spacing:.18em;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* announcement */
+.ann{background:var(--ink);color:#efe7da;height:34px;overflow:hidden;position:relative;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.ann p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 12px;opacity:0;transform:translateY(100%);transition:.6s var(--ease)}
+.ann p.on{opacity:1;transform:none}.ann p.off{opacity:0;transform:translateY(-100%)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,243,237,.96);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-color:var(--line)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.logo{font:500 24px 'Cormorant Garamond',serif;letter-spacing:.32em;padding-left:.32em}
+.hl,.hr{display:flex;align-items:center;gap:6px}.hr{justify-content:flex-end}
+.ic{width:40px;height:40px;display:grid;place-items:center;position:relative}
+.ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.4}
+.ic b{position:absolute;top:4px;right:2px;min-width:17px;height:17px;border-radius:9px;background:var(--ink);color:var(--bg);font:500 10px/17px Jost;text-align:center;padding:0 4px;transform:scale(0);transition:transform .3s var(--ease)}
+.ic b.on{transform:scale(1)}.ic.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.25)}}
+nav.main{display:none}
+nav.main a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:6px 0;position:relative}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .3s}
+nav.main a:hover::after{transform:scaleX(1)}
+.desk{display:none}
+@media(min-width:990px){.burger{display:none}.desk{display:grid}nav.main{display:flex;justify-content:center;gap:34px;padding:0 0 14px}}
+
+/* drawers */
+.ov{position:fixed;inset:0;background:rgba(28,26,23,.4);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;bottom:0;z-index:90;background:var(--bg);width:min(420px,88vw);display:flex;flex-direction:column;transition:transform .45s var(--ease)}
+.dr.left{left:0;transform:translateX(-100%)}.dr.right{right:0;transform:translateX(100%)}
+.dr.on{transform:none}
+.drh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drh h3{font:500 13px Jost;letter-spacing:.2em;text-transform:uppercase}
+.mnav a{display:flex;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.mnav a::after{content:"›";color:var(--mute)}
+.mfoot{margin-top:auto;padding:22px;font-size:13px;color:var(--mute);display:grid;gap:6px}
+
+/* search */
+.srch{position:fixed;left:0;right:0;top:0;z-index:95;background:var(--bg);transform:translateY(-100%);transition:transform .45s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.08);max-height:80vh;overflow:auto}
+.srch.on{transform:none}
+.srch .bar{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.srch input{flex:1;border:0;background:transparent;font:300 18px Jost;outline:none;color:var(--ink)}
+.sres{padding:14px 20px 20px;display:grid;gap:12px}
+.sres a{display:flex;gap:12px;align-items:center}.sres img{width:56px;height:56px;object-fit:cover;background:var(--card)}
+.sres small{display:block;color:var(--mute)}
+
+/* hero */
+.hero{position:relative;height:min(86vh,760px);min-height:520px;overflow:hidden;background:#1c1a17}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hs.on{opacity:1}
+.hs img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transform:scale(1.08);transition:transform 7s linear}
+.hs.on img{transform:scale(1)}
+.hs::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.55))}
+.htxt{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:#fff;z-index:2;padding:0 20px}
+.htxt small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+.htxt h1{font:400 clamp(40px,9vw,76px)/1.05 'Cormorant Garamond',serif;margin:10px 0 24px}
+.htxt h1 i{font-style:italic}
+.hdots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px;z-index:3}
+.hdots button{width:26px;height:2px;background:rgba(255,255,255,.4);transition:background .3s}.hdots button.on{background:#fff}
+
+section{padding:64px 0}
+.shead{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:30px;text-align:center}
+.shead p{color:var(--mute);font-size:14px}
+
+/* product cards */
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64%,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.row::-webkit-scrollbar{display:none}
+.row>*{scroll-snap-align:start}
+@media(min-width:750px){.row{grid-auto-columns:calc((100% - 42px)/4)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+@media(min-width:750px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:990px){.grid{grid-template-columns:repeat(4,1fr);gap:40px 22px}}
+.card{position:relative}
+.cimg{position:relative;aspect-ratio:4/5;overflow:hidden;background:#fff;display:block}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s var(--ease)}
+.cimg img.b{opacity:0}
+.card:hover .cimg img.b{opacity:1}.card:hover .cimg img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--bg);font:500 10px Jost;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px}
+.badge.sale{background:var(--sale);color:#fff}.badge.so{background:var(--ink);color:var(--bg)}
+.qa{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:rgba(247,243,237,.94);padding:11px;font:500 11px Jost;letter-spacing:.18em;text-transform:uppercase;transform:translateY(130%);transition:transform .4s var(--ease)}
+.card:hover .qa{transform:none}
+@media(hover:none){.qa{transform:none;position:static;margin-top:10px;width:100%;border:1px solid var(--ink);background:transparent}}
+.cinfo{padding-top:12px;text-align:center}
+.cinfo h3{font:400 13px Jost;letter-spacing:.12em;text-transform:uppercase}
+.price{margin-top:4px;font-size:14px;display:flex;justify-content:center;gap:8px;align-items:baseline}
+.price s{color:var(--mute);font-size:13px}.price .now{color:var(--sale)}
+.qa[disabled]{opacity:.55;cursor:not-allowed}
+
+/* categories */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:750px){.cats{grid-template-columns:repeat(4,1fr)}}
+.cat{position:relative;aspect-ratio:3/4;overflow:hidden;background:#fff}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.cat:hover img{transform:scale(1.06)}
+.cat::after{content:none}
+.cat span{position:absolute;left:0;right:0;bottom:16px;z-index:2;text-align:center;color:var(--ink);font:500 13px Jost;letter-spacing:.22em;text-transform:uppercase}
+
+/* look */
+.look{display:grid;gap:22px}
+@media(min-width:900px){.look{grid-template-columns:1.1fr 1fr;align-items:center;gap:50px}}
+.lookimg{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+.lookimg img{width:100%;height:100%;object-fit:cover}
+.dot{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font:500 12px Jost;transform:translate(-50%,-50%);box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.lookl{display:grid;gap:14px}
+.li{display:grid;grid-template-columns:22px 74px 1fr auto;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.li img{width:74px;height:90px;object-fit:cover;background:var(--card)}
+.li h4{font:400 13px Jost;letter-spacing:.1em;text-transform:uppercase}
+.li .n{font-size:12px;color:var(--mute)}
+.li button{font:500 11px Jost;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid}
+.looktot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* story */
+.story{text-align:center;max-width:720px;margin:0 auto}
+.story h2{font:400 clamp(30px,6vw,48px)/1.15 'Cormorant Garamond',serif;margin:14px 0 18px}
+.story p{color:var(--mute)}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+@media(min-width:750px){.perks{grid-template-columns:repeat(4,1fr)}}
+.perk{text-align:center;padding:0 6px}.perk svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.2;margin:0 auto 10px}
+.perk h4{font:500 12px Jost;letter-spacing:.16em;text-transform:uppercase}.perk p{font-size:13px;color:var(--mute);margin-top:4px}
+
+/* insta */
+.ig{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(min-width:750px){.ig{grid-template-columns:repeat(4,1fr)}}
+.ig a{position:relative;aspect-ratio:1;overflow:hidden;background:var(--card)}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.ig a:hover img{transform:scale(1.06)}
+
+/* newsletter + footer */
+.news{background:var(--card);text-align:center}
+.news h2{font:400 clamp(28px,5vw,40px) 'Cormorant Garamond',serif;margin-bottom:8px}
+.news p{color:var(--mute);margin-bottom:22px}
+.nform{display:flex;max-width:460px;margin:0 auto;border-bottom:1px solid var(--ink)}
+.nform input{flex:1;background:transparent;border:0;padding:12px 4px;font:300 15px Jost;outline:none;color:var(--ink)}
+.nform button{font:500 12px Jost;letter-spacing:.18em;text-transform:uppercase}
+footer{background:var(--ink);color:#d9d1c4;padding:56px 0 26px;font-size:14px}
+.fgrid{display:grid;gap:30px}
+@media(min-width:750px){.fgrid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+footer h4{font:500 12px Jost;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}footer a:hover{color:#fff}
+.flogo{font:500 26px 'Cormorant Garamond',serif;letter-spacing:.32em;color:#fff;margin-bottom:12px}
+.soc{display:flex;gap:10px;margin-top:16px}.soc a{width:38px;height:38px;border:1px solid #4a453e;border-radius:50%;display:grid;place-items:center}
+.soc svg{width:17px;height:17px;fill:currentColor}
+.fbot{border-top:1px solid #3a352f;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#9c948a}
+
+/* page: collection */
+.ptitle{text-align:center;padding:46px 0 26px}
+.ptitle h1{font:400 clamp(34px,6vw,52px) 'Cormorant Garamond',serif}
+.ptitle p{color:var(--mute);font-size:13px;margin-top:6px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:28px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips button{white-space:nowrap;font:400 12px Jost;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line)}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{background:transparent;border:1px solid var(--line);padding:7px 10px;font:400 12px Jost;color:var(--ink)}
+
+/* page: product */
+.crumb{font-size:12px;color:var(--mute);padding:18px 0;letter-spacing:.06em}
+.pd{display:grid;gap:28px;padding-bottom:50px}
+@media(min-width:900px){.pd{grid-template-columns:1.2fr 1fr;gap:56px}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;background:#fff}
+@media(min-width:900px){.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;overflow:visible}.gal img:first-child{grid-column:1/-1}}
+.gdots{display:flex;justify-content:center;gap:6px;margin-top:10px}.gdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.gdots i.on{background:var(--ink)}
+@media(min-width:900px){.gdots{display:none}}
+.pinfo{position:sticky;top:90px;align-self:start}
+.pinfo h1{font:400 clamp(28px,4vw,38px)/1.15 'Cormorant Garamond',serif;letter-spacing:.02em}
+.pinfo .price{justify-content:flex-start;font-size:18px;margin:10px 0 4px}
+.pinfo .tax{font-size:12px;color:var(--mute)}
+.opt{margin:22px 0 14px}.opt label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px}
+.qty{display:inline-flex;border:1px solid var(--line);height:46px}.qty button{width:44px;font-size:18px}.qty span{width:40px;display:grid;place-items:center}
+.pbtns{display:grid;gap:10px;margin:18px 0}
+.acc{border-top:1px solid var(--line)}.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:15px 0;font:400 12px Jost;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between}
+.acc summary::after{content:"+";font-size:16px}.acc details[open] summary::after{content:"–"}
+.acc p{padding:0 0 16px;color:var(--mute);font-size:14px}
+.stock{font-size:13px;display:flex;align-items:center;gap:8px;margin-top:12px}.stock i{width:8px;height:8px;border-radius:50%;background:#5c9a52}
+
+/* cart drawer */
+.citems{flex:1;overflow-y:auto;padding:6px 20px}
+.ci{display:grid;grid-template-columns:78px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci img{width:78px;height:96px;object-fit:cover;background:var(--card)}
+.ci h4{font:400 12px Jost;letter-spacing:.12em;text-transform:uppercase}
+.ci .p{font-size:13px;margin-top:2px}
+.ci .qty{height:34px;margin-top:10px}.ci .qty button{width:32px}.ci .qty span{width:28px}
+.ci .rm{font-size:11px;color:var(--mute);text-decoration:underline;align-self:start}
+.cfoot{border-top:1px solid var(--line);padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+.prog{font-size:12.5px;text-align:center;margin-bottom:8px}
+.bar2{height:3px;background:var(--line);margin-bottom:16px}.bar2 i{display:block;height:100%;background:var(--gold);transition:width .5s var(--ease)}
+.subt{display:flex;justify-content:space-between;font:500 14px Jost;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.cfoot small{display:block;color:var(--mute);font-size:12px;margin-bottom:14px}
+.empty{text-align:center;padding:60px 20px;color:var(--mute)}.empty .btn{margin-top:18px}
+
+/* checkout */
+.co{display:grid;gap:30px;padding:30px 0 60px}
+@media(min-width:900px){.co{grid-template-columns:1.2fr 1fr;gap:56px}}
+.co h2{font:500 13px Jost;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}.f .w{grid-column:1/-1}
+.f input,.f textarea,.f select{width:100%;padding:13px 12px;border:1px solid var(--line);background:#fff;font:300 15px Jost;color:var(--ink);outline:none;border-radius:0}
+.f input:focus,.f textarea:focus{border-color:var(--ink)}.f .bad{border-color:var(--sale)}
+.f textarea{height:70px;resize:none}
+.pay{display:grid;gap:8px;margin-bottom:24px}
+.pay label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;padding:13px 12px;font-size:14px;cursor:pointer}
+.pay label.dis{opacity:.5;cursor:not-allowed}
+.sumbox{background:var(--card);padding:22px;align-self:start;position:sticky;top:90px}
+.sl{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;margin-bottom:14px}
+.sl .t{position:relative}.sl img{width:60px;height:72px;object-fit:cover}
+.sl .t b{position:absolute;top:-7px;right:-7px;background:var(--mute);color:#fff;font:500 11px/20px Jost;min-width:20px;height:20px;border-radius:10px;text-align:center}
+.sl h4{font:400 12px Jost;letter-spacing:.1em;text-transform:uppercase}
+.cpn{display:flex;gap:8px;margin:18px 0 6px}.cpn input{flex:1;padding:12px;border:1px solid var(--line);background:#fff;font:400 14px Jost;text-transform:uppercase;outline:none;min-width:0}
+.cpn button{background:var(--ink);color:var(--bg);padding:0 18px;font:500 11px Jost;letter-spacing:.16em;text-transform:uppercase}
+.cmsg{font-size:12px;min-height:18px}.cmsg.ok{color:#4a7d42}.cmsg.no{color:var(--sale)}
+.tl{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.tl.d{color:#4a7d42}
+.tl.g{font-size:18px;font-weight:500;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* pages */
+.txt{max-width:720px;margin:0 auto;padding:10px 0 60px}.txt h3{font:500 13px Jost;letter-spacing:.16em;text-transform:uppercase;margin:24px 0 8px}.txt p{color:var(--mute)}
+
+/* reveal + toast */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+.toast{opacity:0;position:fixed;left:50%;bottom:22px;z-index:120;background:var(--ink);color:var(--bg);padding:12px 20px;font-size:13px;letter-spacing:.06em;transform:translate(-50%,160%);transition:transform .45s var(--ease),opacity .3s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;z-index:110;pointer-events:none;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}.fly img{width:100%;height:100%;object-fit:cover}
+#view{min-height:60vh;animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ann" id="ann">
+ <p class="on">Free delivery in Kuwait on orders above 20 KD</p>
+ <p>1–3 day delivery across Kuwait</p>
+ <p>10% off your first order · code WELCOME10</p>
+</div>
+<header id="hd">
+ <div class="wrap hd">
+  <div class="hl">
+   <button class="ic burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+   <button class="ic" data-search aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </div>
+  <a href="#/" class="logo" aria-label="SHUHADA home">SHUHADA</a>
+  <div class="hr">
+   <a class="ic desk" href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+   <button class="ic" id="cartbtn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cn">0</b></button>
+  </div>
+ </div>
+ <nav class="main wrap">
+  <a href="#/">Home</a><a href="#/shop/best">Bestselling</a><a href="#/shop/Necklaces">Necklaces</a><a href="#/shop/Rings">Rings</a><a href="#/shop/Bracelets">Bracelets</a><a href="#/shop/Earrings">Earrings</a><a href="#/shop/sale">Sale</a><a href="#/page/gifts">Gifts</a><a href="#/page/contact">Contact</a>
+ </nav>
+</header>
+
+<div class="ov" id="ov"></div>
+<aside class="dr left" id="menu" aria-label="Menu">
+ <div class="drh"><h3>Menu</h3><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="mnav">
+  <a href="#/">Home</a><a href="#/shop/all">Shop all</a><a href="#/shop/best">Bestselling</a><a href="#/shop/new">New drops</a><a href="#/shop/Necklaces">Necklaces</a><a href="#/shop/Rings">Rings</a><a href="#/shop/Bracelets">Bracelets</a><a href="#/shop/Earrings">Earrings</a><a href="#/shop/sale">Sale</a><a href="#/page/gifts">Gifts</a><a href="#/page/contact">Contact</a>
+ </div>
+ <div class="mfoot"><span>Shuhada Co-op Mall, Kuwait</span><a href="https://wa.me/96599163152">WhatsApp +965 9916 3152</a><a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener">Instagram @ammarpreciousjewels</a></div>
+</aside>
+<aside class="dr right" id="cart" aria-label="Cart">
+ <div class="drh"><h3>Your cart</h3><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="citems" id="citems"></div>
+ <div class="cfoot" id="cfoot"></div>
+</aside>
+<div class="srch" id="srch">
+ <div class="bar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" placeholder="Search for a piece…" autocomplete="off"><button class="ic" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sres" id="sres"></div>
+</div>
+
+<main id="view"></main>
+
+<section class="news">
+ <div class="wrap">
+  <h2>Get 10% off your first order</h2>
+  <p>Join for new pieces, restocks and private offers.</p>
+  <form class="nform" id="nform"><input type="email" placeholder="Your email" required aria-label="Email"><button>Join</button></form>
+ </div>
+</section>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><div class="flogo">SHUHADA</div><p>Gold and silver plated jewellery for everyday wear, chosen with care in Kuwait. Pieces you can stack, gift and keep.</p>
+    <div class="soc">
+     <a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c-2.7 0-3 0-4 .1C4.3 2.4 2.4 4.3 2.3 8c-.1 1-.1 1.3-.1 4s0 3 .1 4c.1 3.7 2 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.7-.1 5.6-2 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4C21.6 4.3 19.7 2.4 16 2.3c-1-.1-1.3-.1-4-.1z"/></svg></a>
+     <a href="https://wa.me/96599163152" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+    </div>
+   </div>
+   <div><h4>Shop</h4><ul><li><a href="#/shop/all">Shop all</a></li><li><a href="#/shop/Necklaces">Necklaces</a></li><li><a href="#/shop/Rings">Rings</a></li><li><a href="#/shop/Bracelets">Bracelets</a></li><li><a href="#/shop/Earrings">Earrings</a></li><li><a href="#/shop/sale">Sale</a></li></ul></div>
+   <div><h4>Support</h4><ul><li><a href="#/page/shipping">Shipping &amp; returns</a></li><li><a href="#/page/care">Jewellery care</a></li><li><a href="#/page/faq">FAQ</a></li><li><a href="#/page/contact">Contact</a></li></ul></div>
+   <div><h4>Visit us</h4><ul><li>Shuhada Co-op Mall, Kuwait</li><li><a href="tel:+96599163152">+965 9916 3152</a></li><li><a href="tel:+96597670841">+965 9767 0841</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shuhada+Co-op+Kuwait" target="_blank" rel="noopener">Get directions</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 SHUHADA. All rights reserved.</span><span>Prices in KWD · Demo store, sample products and prices</span></div>
+ </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id),WA='96599163152',FREE=20,DELIV=2;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* store extras (sample): sale prices, sold out, new drops, copy */
+const I=a=>a.map(x=>'./img/'+x+'.jpg');
+const EXTRA={
+ p01:{compare:15,imgs:I(['p01-1','p01-2']),desc:'A waved gold chain set with rose-pink heart drops. Light on the neck and easy to wear from morning to evening.'},
+ p02:{best:1,imgs:I(['p02-1','p02-2']),desc:'Two delicate layers meet in a pear drop. Already layered for you — just clasp and go.'},
+ p03:{best:1,imgs:I(['p03-1']),desc:'A coiled spiral that wraps the finger in gold. Bold enough alone, perfect for stacking.'},
+ p04:{isNew:1,imgs:I(['p04-1','p04-2']),desc:'A single pear-cut stone on a fine chain. The quiet piece you will reach for every day.'},
+ p05:{isNew:1,best:1,compare:10,imgs:I(['p05-1']),desc:'Stacked silver bands with a soft shine. Wear it as one statement ring.'},
+ p06:{best:1,imgs:I(['p06-1','p06-2']),desc:'Polished gold links with a secure clasp. Pairs with a watch or stacks with bangles.'},
+ p07:{isNew:1,imgs:I(['p07-1','p07-2']),desc:'A crescent cuff in two tones of metal. Slips on and sits comfortably all day.'},
+ p08:{soldOut:1,imgs:I(['p08-1']),desc:'A fine silver chain bracelet. Minimal, light and made for layering.'},
+ p09:{isNew:1,desc:'Chunky silver links with a modern edge. The finishing touch for any outfit.'}
+};
+const ADD=[{id:'p10',name:'Pavé Link Earrings',cat:'Earrings',price:9,tone:'Gold',best:1,isNew:1,imgs:I(['p10-1']),facts:[['Stones','Pavé crystals'],['Style','Linked drop']],desc:'Polished gold links with a pavé-set drop. Catches the light every time you move.'}];
+const COUPONS={WELCOME10:{pct:10,label:'10% off your first order'}};
+let all=[],cart={},coupon='';
+try{cart=JSON.parse(localStorage.getItem('sh2cart')||'{}');coupon=localStorage.getItem('sh2cpn')||''}catch(e){}
+const save=()=>{try{localStorage.setItem('sh2cart',JSON.stringify(cart));localStorage.setItem('sh2cpn',coupon)}catch(e){}};
+const kd=n=>n.toFixed(3)+' KD';
+const img=s=>s.startsWith('./')?s:'../'+s;
+const P=id=>all.find(p=>p.id===id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- product card ---------- */
+function card(p){
+ const a=p.imgs&&p.imgs[0]?img(p.imgs[0]):img(p.img),b=p.imgs&&p.imgs[1]?img(p.imgs[1]):'';
+ const save_=p.compare?Math.round((1-p.price/p.compare)*100):0;
+ const badge=p.soldOut?'<span class="badge so">Sold out</span>':save_?`<span class="badge sale">Save ${save_}%</span>`:p.isNew?'<span class="badge">New</span>':'';
+ return `<div class="card rv"><a class="cimg" href="#/p/${p.id}">${badge}<img src="${a}" alt="${esc(p.name)}" loading="lazy">${b?`<img class="b" src="${b}" alt="" loading="lazy">`:''}</a>
+ <button class="qa" data-add="${p.id}" ${p.soldOut?'disabled':''}>${p.soldOut?'Sold out':'Add to cart'}</button>
+ <div class="cinfo"><a href="#/p/${p.id}"><h3>${esc(p.name)}</h3></a><div class="price">${p.compare?`<s>${kd(p.compare)}</s><span class="now">${kd(p.price)}</span>`:`<span>${kd(p.price)}</span>`}</div></div></div>`;
+}
+
+/* ---------- pages ---------- */
+const CATIMG={Necklaces:'./img/p01-1.jpg',Rings:'./img/p03-1.jpg',Bracelets:'./img/p07-1.jpg',Earrings:'./img/p10-1.jpg'};
+function home(){
+ const best=all.filter(p=>p.best),fresh=all.filter(p=>p.isNew);
+ const slides=[['./img/hero1.jpg','New season','Every piece<br>tells <i>your</i> story'],['./img/hero3.jpg','Gold plated','Made to be<br><i>worn</i> every day'],['./img/hero2.jpg','Gift ready','Wrapped and<br>ready to <i>give</i>']];
+ const look=['p02','p03','p06'].map(P).filter(Boolean);
+ return `<section class="hero" id="hero" style="padding:0">${slides.map((s,i)=>`<div class="hs${i?'':' on'}"><img src="${img(s[0])}" alt="" ${i?'loading="lazy"':''}></div>`).join('')}
+  <div class="htxt"><small id="hk">${slides[0][1]}</small><h1 id="hh">${slides[0][2]}</h1><a class="btn light" href="#/shop/all">Shop now</a></div>
+  <div class="hdots" id="hd2">${slides.map((_,i)=>`<button class="${i?'':'on'}" aria-label="Slide ${i+1}"></button>`).join('')}</div></section>
+ <section><div class="wrap"><div class="shead rv"><h2 class="h2">Bestselling</h2><p>The pieces our customers come back for.</p></div><div class="row">${best.map(card).join('')}</div><div style="text-align:center;margin-top:28px"><a class="link" href="#/shop/best">View all</a></div></div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">Shop by collection</h2></div><div class="cats">${Object.entries(CATIMG).map(([c,s])=>`<a class="cat rv" href="#/shop/${c}"><img src="${img(s)}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join('')}</div></div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">New drops</h2><p>Just landed in store.</p></div><div class="row">${fresh.map(card).join('')}</div><div style="text-align:center;margin-top:28px"><a class="link" href="#/shop/new">View all</a></div></div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">Curate your look</h2><p>Three pieces, one easy gold set.</p></div>
+  <div class="look"><div class="lookimg rv"><img src="./img/hero1.jpg" alt="Gold pieces worn together" loading="lazy"><span class="dot" style="left:55%;top:30%">1</span><span class="dot" style="left:52%;top:58%">2</span><span class="dot" style="left:40%;top:22%">3</span></div>
+  <div class="lookl rv">${look.map((p,i)=>`<div class="li"><span class="n">${i+1}</span><a href="#/p/${p.id}"><img src="${img(p.imgs?p.imgs[0]:p.img)}" alt="" loading="lazy"></a><div><h4>${esc(p.name)}</h4><div class="n">${kd(p.price)}</div></div><button data-add="${p.id}">Add</button></div>`).join('')}
+  <div class="looktot"><div><small class="up" style="font-size:11px;color:var(--mute)">The full look</small><div style="font-size:18px">${kd(look.reduce((s,p)=>s+p.price,0))}</div></div><button class="btn" data-addlook="${look.map(p=>p.id).join(',')}">Add the look</button></div></div></div></div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="perks rv">
+  <div class="perk"><svg viewBox="0 0 32 32"><path d="M3 10h17v12H3zM20 14h5l4 4v4h-9z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><h4>Fast delivery</h4><p>1–3 days across Kuwait</p></div>
+  <div class="perk"><svg viewBox="0 0 32 32"><rect x="5" y="12" width="22" height="15"/><path d="M3 8h26v4H3zM16 8v19M16 8c-3-5-8-4-7 0M16 8c3-5 8-4 7 0"/></svg><h4>Gift ready</h4><p>Every order packed with care</p></div>
+  <div class="perk"><svg viewBox="0 0 32 32"><path d="M16 3 6 7v8c0 7 4 11 10 14 6-3 10-7 10-14V7z"/><path d="m11 16 4 4 7-8"/></svg><h4>Secure ordering</h4><p>We confirm every order with you</p></div>
+  <div class="perk"><svg viewBox="0 0 32 32"><path d="M6 24c4-8 6-16 10-16s6 8 10 16"/><circle cx="16" cy="8" r="3"/></svg><h4>Visit the store</h4><p>Shuhada Co-op Mall</p></div>
+ </div></div></section>
+ <section style="padding-top:0"><div class="wrap story rv"><small class="up" style="font-size:11px;color:var(--gold)">Our story</small><h2>Timeless jewellery,<br><i>effortless</i> elegance.</h2><p>SHUHADA began as a small counter in Shuhada Co-op Mall, choosing pieces we would wear ourselves. Today we bring the same care online — gold and silver plated jewellery that looks beautiful, feels light and fits every day.</p><div style="margin-top:24px"><a class="btn line" href="#/shop/all">Discover now</a></div></div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">@ammarpreciousjewels</h2><p>Follow us for new pieces and styling ideas.</p></div><div class="ig rv">${['./img/hero2.jpg','./img/hero3.jpg','./img/hero1.jpg','../img/p/p09-2.webp'].map(s=>`<a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="${s}" alt="" loading="lazy"></a>`).join('')}</div></div></section>`;
+}
+const COLL={all:['Shop all','Every piece in one place'],best:['Bestselling','The pieces everyone asks for'],new:['New drops','Fresh pieces, just landed'],sale:['Sale','Limited time prices'],Necklaces:['Necklaces','Pendants, layers and chains'],Rings:['Rings','Stack them or wear one bold'],Bracelets:['Bracelets','Links, cuffs and chains'],Earrings:['Earrings','Drops, hoops and studs']};
+let sortBy='feat';
+function shop(c){
+ if(!COLL[c])c='all';
+ let list=all.filter(p=>c==='all'||(c==='best'&&p.best)||(c==='new'&&p.isNew)||(c==='sale'&&p.compare)||p.cat===c);
+ if(sortBy==='lo')list=[...list].sort((a,b)=>a.price-b.price);if(sortBy==='hi')list=[...list].sort((a,b)=>b.price-a.price);
+ const chips=['all','Necklaces','Rings','Bracelets','Earrings','sale'];
+ return `<div class="wrap"><div class="ptitle"><h1>${COLL[c][0]}</h1><p>${COLL[c][1]} · ${list.length} piece${list.length===1?'':'s'}</p></div>
+ <div class="tools"><div class="chips">${chips.map(k=>`<button class="${k===c?'on':''}" data-go="#/shop/${k}">${k==='all'?'All':k==='sale'?'Sale':k}</button>`).join('')}</div>
+ <select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></div>
+ <div class="grid">${list.map(card).join('')||'<p class="empty">No pieces here yet.</p>'}</div><div style="height:60px"></div></div>`;
+}
+function product(id){
+ const p=P(id);if(!p)return shop('all');
+ const ims=(p.imgs&&p.imgs.length?p.imgs:[p.img]).map(img);
+ const rel=all.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(all.filter(x=>x.cat!==p.cat)).slice(0,4);
+ const facts=(p.facts||[]).map(f=>`${esc(f[0])}: ${esc(f[1])}`).join(' · ');
+ return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / <a href="#/shop/${p.cat}">${p.cat}</a> / ${esc(p.name)}</div>
+ <div class="pd"><div><div class="gal" id="gal">${ims.map(s=>`<img src="${s}" alt="${esc(p.name)}">`).join('')}</div><div class="gdots" id="gdots">${ims.length>1?ims.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):''}</div></div>
+ <div class="pinfo"><small class="up" style="font-size:11px;color:var(--mute)">SHUHADA · ${p.cat}</small><h1>${esc(p.name)}</h1>
+  <div class="price">${p.compare?`<s>${kd(p.compare)}</s><span class="now">${kd(p.price)}</span>`:`<span>${kd(p.price)}</span>`}</div><div class="tax">Delivery calculated at checkout · free above ${FREE} KD</div>
+  ${p.tone?`<div class="opt"><label>Colour</label><span class="chips"><button class="on">${esc(p.tone)}</button></span></div>`:''}
+  <div class="opt"><label>Quantity</label><div class="qty"><button data-pq="-1" aria-label="Less">−</button><span id="pq">1</span><button data-pq="1" aria-label="More">+</button></div></div>
+  <div class="pbtns">${p.soldOut?'<button class="btn full" disabled style="opacity:.5">Sold out</button>':`<button class="btn full" data-addq="${p.id}">Add to cart</button><button class="btn line full" data-buy="${p.id}">Buy it now</button>`}</div>
+  <div class="stock">${p.soldOut?'<i style="background:var(--sale)"></i>Back soon — message us to reserve':'<i></i>In stock, ready to ship'}</div>
+  <div class="acc" style="margin-top:22px">
+   <details open><summary>Description</summary><p>${esc(p.desc||p.note||'')}${facts?'<br><br>'+facts:''}</p></details>
+   <details><summary>Materials &amp; care</summary><p>18K gold or silver plating over a durable base. Keep away from perfume and water, store in the pouch, and wipe with a soft cloth after wearing.</p></details>
+   <details><summary>Shipping &amp; returns</summary><p>Delivery in 1–3 days across Kuwait. Free on orders above ${FREE} KD, otherwise ${DELIV}.000 KD. Exchanges within 7 days on unworn pieces.</p></details>
+  </div>
+  <a class="link" style="display:inline-block;margin-top:18px" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi, I have a question about the '+p.name+': '+location.origin+location.pathname+'#/p/'+p.id)}" target="_blank" rel="noopener">Ask us on WhatsApp</a>
+ </div></div>
+ <div class="shead rv"><h2 class="h2">You may also like</h2></div><div class="row" style="margin-bottom:60px">${rel.map(card).join('')}</div></div>`;
+}
+function bill(){
+ const ids=Object.keys(cart).filter(k=>P(k));let sub=0,n=0;ids.forEach(k=>{sub+=P(k).price*cart[k];n+=cart[k]});
+ const disc=coupon&&COUPONS[coupon]?sub*COUPONS[coupon].pct/100:0,ship=!ids.length||sub-disc>=FREE?0:DELIV;
+ return{ids,sub,n,disc,ship,tot:sub-disc+ship};
+}
+function checkout(){
+ const b=bill();if(!b.ids.length)return `<div class="wrap empty"><p>Your cart is empty.</p><a class="btn" href="#/shop/all">Continue shopping</a></div>`;
+ let d={};try{d=JSON.parse(localStorage.getItem('sh2addr')||'{}')}catch(e){}
+ const v=k=>esc(d[k]||'');
+ return `<div class="wrap"><div class="ptitle" style="padding-bottom:0"><h1>Checkout</h1></div><div class="co">
+ <form id="cof" novalidate>
+  <h2>Contact</h2><div class="f"><input class="w" name="name" placeholder="Full name *" value="${v('name')}" autocomplete="name"><input class="w" name="phone" placeholder="Phone number *" inputmode="tel" value="${v('phone')}" autocomplete="tel"><input class="w" name="email" type="email" placeholder="Email (optional)" value="${v('email')}" autocomplete="email"></div>
+  <h2>Delivery address</h2><div class="f">
+   <select class="w" name="gov" aria-label="Governorate">${['Capital','Hawalli','Farwaniya','Mubarak Al-Kabeer','Ahmadi','Jahra'].map(g=>`<option ${d.gov===g?'selected':''}>${g}</option>`).join('')}</select>
+   <input name="area" placeholder="Area *" value="${v('area')}"><input name="block" placeholder="Block *" value="${v('block')}">
+   <input name="street" placeholder="Street *" value="${v('street')}"><input name="house" placeholder="House / building *" value="${v('house')}">
+   <input class="w" name="apt" placeholder="Floor, apartment, avenue (optional)" value="${v('apt')}">
+   <textarea class="w" name="note" placeholder="Order note or gift message (optional)">${v('note')}</textarea></div>
+  <h2>Payment</h2><div class="pay">
+   <label><input type="radio" name="pay" value="Cash on delivery" checked> Cash on delivery</label>
+   <label><input type="radio" name="pay" value="Payment link (KNET / card)"> KNET or card — we send you a secure payment link</label>
+  </div>
+  <button class="btn full" id="place">Place order</button>
+  <p class="note">Your order is sent to our team on WhatsApp. We confirm it with you and arrange delivery.</p>
+ </form>
+ <aside class="sumbox">${b.ids.map(k=>{const p=P(k);return `<div class="sl"><div class="t"><img src="${img(p.imgs?p.imgs[0]:p.img)}" alt=""><b>${cart[k]}</b></div><h4>${esc(p.name)}</h4><span>${kd(p.price*cart[k])}</span></div>`}).join('')}
+  <div class="cpn"><input id="cin" placeholder="Discount code" value="${esc(coupon)}"><button id="capply" type="button">Apply</button></div><div class="cmsg ${coupon?'ok':''}" id="cmsg">${coupon?coupon+' · '+COUPONS[coupon].label:''}</div>
+  <div class="tl"><span>Subtotal</span><span>${kd(b.sub)}</span></div>${b.disc?`<div class="tl d"><span>Discount (${coupon})</span><span>− ${kd(b.disc)}</span></div>`:''}
+  <div class="tl"><span>Delivery</span><span>${b.ship?kd(b.ship):'Free'}</span></div><div class="tl g"><span>Total</span><span>KWD ${b.tot.toFixed(3)}</span></div>
+ </aside></div></div>`;
+}
+const PAGES={
+ gifts:['Gifts','<p>Every SHUHADA order is packed gift-ready. Add a gift message in the order note at checkout and we will write it by hand. Not sure what to choose? Message us on WhatsApp and we will help you pick.</p><div style="margin-top:22px"><a class="btn" href="#/shop/best">Shop bestsellers</a></div>'],
+ shipping:['Shipping & returns','<h3>Delivery</h3><p>We deliver across all governorates of Kuwait within 1–3 working days. Delivery is free on orders above 20 KD, otherwise 2 KD.</p><h3>Exchanges</h3><p>Unworn pieces in their original packaging can be exchanged within 7 days. Message us on WhatsApp to arrange it.</p>'],
+ care:['Jewellery care','<h3>Keep it shining</h3><p>Put your jewellery on last, after perfume and lotion. Take it off before swimming, showering or exercising. Store each piece in its pouch and wipe gently with a soft dry cloth.</p>'],
+ faq:['FAQ','<h3>How do I pay?</h3><p>Choose cash on delivery, or ask for a KNET / card payment link at checkout.</p><h3>Can I see a piece before buying?</h3><p>Yes — visit us at Shuhada Co-op Mall, or ask for a video on WhatsApp.</p><h3>How long does delivery take?</h3><p>1–3 working days across Kuwait.</p>'],
+ contact:['Contact','<h3>Visit us</h3><p>Shuhada Co-op Mall, Kuwait</p><h3>WhatsApp &amp; call</h3><p><a href="https://wa.me/96599163152">Ibrahim · +965 9916 3152</a><br><a href="https://wa.me/96597670841">Fakhruddin · +965 9767 0841</a></p><h3>Instagram</h3><p><a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener">@ammarpreciousjewels</a></p>']
+};
+function page(k){const p=PAGES[k]||PAGES.contact;return `<div class="wrap"><div class="ptitle"><h1>${p[0]}</h1></div><div class="txt">${p[1]}</div></div>`}
+
+/* ---------- router ---------- */
+let heroT;
+function route(){
+ clearInterval(heroT);closeAll();
+ const h=location.hash.replace(/^#\/?/,'').split('/');const v=$('view');
+ const html=h[0]==='shop'?shop(h[1]||'all'):h[0]==='p'?product(h[1]):h[0]==='checkout'?checkout():h[0]==='page'?page(h[1]):home();
+ v.innerHTML=html;v.style.animation='none';void v.offsetWidth;v.style.animation='';
+ scrollTo({top:0,behavior:'instant'});
+ document.title=(h[0]==='p'&&P(h[1])?P(h[1]).name+' | ':h[0]==='shop'&&COLL[h[1]]?COLL[h[1]][0]+' | ':'')+'SHUHADA | Gold Plated Jewellery in Kuwait';
+ if(!h[0])initHero();
+ const so=$('sort');if(so){so.value=sortBy;so.onchange=()=>{sortBy=so.value;route()}}
+ const g=$('gal');if(g)g.onscroll=()=>{const i=Math.round(g.scrollLeft/g.offsetWidth);[...$('gdots').children].forEach((d,k)=>d.classList.toggle('on',k===i))};
+ if(h[0]==='checkout')initCheckout();
+ reveal();
+}
+function initHero(){
+ const s=[...document.querySelectorAll('.hs')],dots=[...$('hd2').children];
+ const txt=[['New season','Every piece<br>tells <i>your</i> story'],['Gold plated','Made to be<br><i>worn</i> every day'],['Gift ready','Wrapped and<br>ready to <i>give</i>']];let i=0;
+ const go=n=>{s[i].classList.remove('on');dots[i].classList.remove('on');i=n;s[i].classList.add('on');dots[i].classList.add('on');$('hk').textContent=txt[i][0];$('hh').innerHTML=txt[i][1]};
+ dots.forEach((d,k)=>d.onclick=()=>{go(k);start()});
+ const start=()=>{clearInterval(heroT);if(!reduce)heroT=setInterval(()=>go((i+1)%s.length),5000)};start();
+}
+let io;function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
+
+/* ---------- cart ---------- */
+function paint(){
+ const b=bill();$('cn').textContent=b.n;$('cn').classList.toggle('on',b.n>0);
+ if(!b.ids.length){$('citems').innerHTML='<div class="empty"><p>Your cart is empty.</p><a class="btn" href="#/shop/all">Continue shopping</a></div>';$('cfoot').innerHTML='';return}
+ $('citems').innerHTML=b.ids.map(k=>{const p=P(k);return `<div class="ci"><a href="#/p/${k}"><img src="${img(p.imgs?p.imgs[0]:p.img)}" alt=""></a><div><h4>${esc(p.name)}</h4><div class="p">${kd(p.price)}</div><div class="qty"><button data-cq="${k}" data-d="-1" aria-label="Less">−</button><span>${cart[k]}</span><button data-cq="${k}" data-d="1" aria-label="More">+</button></div></div><button class="rm" data-rm="${k}">Remove</button></div>`}).join('');
+ const left=FREE-b.sub,pct=Math.min(100,b.sub/FREE*100);
+ $('cfoot').innerHTML=`<div class="prog">${left>0?`You are <b>${kd(left)}</b> away from free delivery`:'You have unlocked <b>free delivery</b> ✦'}</div><div class="bar2"><i style="width:${pct}%"></i></div>
+ <div class="subt"><span>Subtotal</span><span>${kd(b.sub)}</span></div><small>Discount codes and delivery are added at checkout.</small><a class="btn full" href="#/checkout">Check out</a>`;
+}
+function add(id,q=1,src){const p=P(id);if(!p||p.soldOut)return;cart[id]=(cart[id]||0)+q;save();fly(src,p,()=>{paint();const c=$('cartbtn');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');toast(p.name+' added to cart')})}
+function fly(src,p,done){
+ const t=$('cartbtn');if(!src||reduce||!src.getBoundingClientRect){done();return}
+ const r=src.getBoundingClientRect(),e=t.getBoundingClientRect();if(!r.width){done();return}
+ const w=Math.min(r.width,140),h=w*1.25,sx=r.left+r.width/2-w/2,sy=r.top+r.height/2-h/2,ex=e.left+e.width/2-w/2,ey=e.top+e.height/2-h/2;
+ const el=document.createElement('div');el.className='fly';el.style.cssText=`left:${sx}px;top:${sy}px;width:${w}px;height:${h}px`;el.innerHTML=`<img src="${img(p.imgs?p.imgs[0]:p.img)}" alt="">`;document.body.appendChild(el);
+ const an=el.animate([{transform:'none',opacity:1},{transform:`translate(${(ex-sx)/2}px,${Math.min(sy,ey)-sy-60}px) scale(.55)`,opacity:1,offset:.55},{transform:`translate(${ex-sx}px,${ey-sy}px) scale(.08)`,opacity:.3}],{duration:800,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
+ an.onfinish=()=>{el.remove();done()};
+}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- checkout ---------- */
+function initCheckout(){
+ const f=$('cof');
+ f.oninput=e=>{e.target.classList.remove('bad');const d=Object.fromEntries(new FormData(f));try{localStorage.setItem('sh2addr',JSON.stringify(d))}catch(er){}};
+ $('capply').onclick=()=>{const v=$('cin').value.trim().toUpperCase();if(COUPONS[v]){coupon=v;save();route();toast('Code '+v+' applied')}else{coupon='';save();$('cmsg').className='cmsg no';$('cmsg').textContent=v?'This code is not valid':'Enter a code'}};
+ f.onsubmit=e=>{e.preventDefault();
+  const need=['name','phone','area','block','street','house'].filter(k=>!f[k].value.trim());
+  if(need.length){need.forEach(k=>f[k].classList.add('bad'));f[need[0]].focus();toast('Please fill in the required fields');return}
+  const d=Object.fromEntries(new FormData(f)),b=bill(),base=location.origin+location.pathname;
+  const lines=b.ids.map((k,i)=>{const p=P(k);return `${i+1}. ${p.name} x ${cart[k]} - ${kd(p.price*cart[k])}\n   ${base}#/p/${k}`}).join('\n');
+  let t=`Hello SHUHADA, I would like to place an order:\n\n${lines}\n\nSubtotal: ${kd(b.sub)}`;
+  if(b.disc)t+=`\nDiscount (${coupon}): -${kd(b.disc)}`;
+  t+=`\nDelivery: ${b.ship?kd(b.ship):'Free'}\nTotal: ${kd(b.tot)}\nPayment: ${d.pay}\n\nName: ${d.name}\nPhone: ${d.phone}${d.email?`\nEmail: ${d.email}`:''}\nAddress: ${d.gov}, ${d.area}, Block ${d.block}, Street ${d.street}, House ${d.house}${d.apt?', '+d.apt:''}${d.note?`\nNote: ${d.note}`:''}\n\nPlease confirm my order.`;
+  window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(t),'_blank');
+  toast('Opening WhatsApp to send your order');
+ };
+}
+
+/* ---------- drawers, search, events ---------- */
+function open_(el){closeAll();el.classList.add('on');if(el.classList.contains('dr'))$('ov').classList.add('on');document.body.style.overflow='hidden'}
+function closeAll(){['menu','cart','srch','ov'].forEach(k=>$(k).classList.remove('on'));document.body.style.overflow=''}
+$('burger').onclick=()=>open_($('menu'));$('cartbtn').onclick=()=>{paint();open_($('cart'))};$('ov').onclick=closeAll;
+document.querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>{open_($('srch'));$('sq').focus()});
+$('sq').oninput=()=>{const q=$('sq').value.trim().toLowerCase();$('sres').innerHTML=q?(all.filter(p=>(p.name+' '+p.cat+' '+(p.tone||'')).toLowerCase().includes(q)).map(p=>`<a href="#/p/${p.id}"><img src="${img(p.imgs?p.imgs[0]:p.img)}" alt=""><div>${esc(p.name)}<small>${kd(p.price)}</small></div></a>`).join('')||'<p style="color:var(--mute)">No pieces found.</p>'):''};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.closest('[data-close]')){closeAll();return}
+ const a=t.closest('[data-add]');if(a){e.preventDefault();const c=a.closest('.card,.li');add(a.dataset.add,1,c&&c.querySelector('img'));return}
+ const al=t.closest('[data-addlook]');if(al){al.dataset.addlook.split(',').forEach((id,i)=>setTimeout(()=>add(id,1,document.querySelectorAll('.li img')[i]),i*220));return}
+ const pq=t.closest('[data-pq]');if(pq){const s=$('pq');s.textContent=Math.max(1,+s.textContent+ +pq.dataset.pq);return}
+ const aq=t.closest('[data-addq]');if(aq){add(aq.dataset.addq,+$('pq').textContent,document.querySelector('#gal img'));return}
+ const by=t.closest('[data-buy]');if(by){const id=by.dataset.buy;cart[id]=(cart[id]||0)+ +$('pq').textContent;save();paint();location.hash='#/checkout';return}
+ const cq=t.closest('[data-cq]');if(cq){const k=cq.dataset.cq;cart[k]+= +cq.dataset.d;if(cart[k]<1)delete cart[k];save();paint();return}
+ const rm=t.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];save();paint();return}
+ const go=t.closest('[data-go]');if(go){location.hash=go.dataset.go;return}
+});
+$('nform').onsubmit=e=>{e.preventDefault();e.target.reset();toast('Welcome! Use code WELCOME10 at checkout')};
+addEventListener('scroll',()=>$('hd').classList.toggle('sc',scrollY>10),{passive:true});
+addEventListener('hashchange',route);
+/* announcement rotation */
+(()=>{const ps=[...$('ann').children];let i=0;if(reduce)return;setInterval(()=>{const a=ps[i];a.classList.remove('on');a.classList.add('off');i=(i+1)%ps.length;ps[i].classList.remove('off');ps[i].classList.add('on');setTimeout(()=>a.classList.remove('off'),700)},4000)})();
+fetch('../products.json').then(r=>r.json()).then(d=>{all=d.map(p=>Object.assign({},p,EXTRA[p.id]||{})).concat(ADD);paint();route()}).catch(()=>{$('view').innerHTML='<p class="empty">Could not load products.</p>'});
+</script>
+</body>
+</html>
