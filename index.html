@@ -29,7 +29,7 @@ header,main,section,footer,.band{position:relative;z-index:1}
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 
-header{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;transition:transform .45s var(--ease),background .3s}
+header{position:sticky;position:-webkit-sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;transition:transform .45s var(--ease),background .3s}
 header.solid{background:rgba(14,12,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header.hide{transform:translateY(-110%)}
 .logo{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;text-decoration:none;letter-spacing:.03em}
@@ -404,7 +404,7 @@ const WA='96599163152',reduce=matchMedia('(prefers-reduced-motion:reduce)').matc
 const words=['Necklaces','Rings','Bracelets','Gold','Silver','Gifts','New pieces'];
 document.getElementById('trk').innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join('');
 const bar=document.getElementById('bar'),hd=document.getElementById('hd'),dock=document.getElementById('dock');let last=0;
-addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?y/h:0})`;hd.classList.toggle('solid',y>20);hd.classList.toggle('hide',y>last+4&&y>240);if(y<last-4)hd.classList.remove('hide');dock.classList.toggle('show',y>380);last=y},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?y/h:0})`;hd.classList.toggle('solid',y>20);dock.classList.toggle('show',y>380);last=y},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 const watch=()=>document.querySelectorAll('.rv:not(.seen)').forEach(el=>{el.classList.add('seen');io.observe(el)});watch();
 let all=[],cat='All',shown=10;
