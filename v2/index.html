@@ -256,7 +256,7 @@ select{background:transparent;border:1px solid var(--line);padding:7px 10px;font
 .tabs{display:flex;justify-content:center;gap:28px;margin-bottom:28px}
 .tabs button{font:500 14px Jost;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding-bottom:6px;border-bottom:1px solid transparent;transition:.3s}
 .tabs button.on{color:var(--ink);border-color:var(--ink)}
-.tabp{animation:fade .5s var(--ease)}
+.tabp{animation:fade .5s var(--ease)}.tabp[hidden]{display:none!important}
 .cc{display:grid;gap:26px;align-items:center}
 @media(min-width:900px){.cc{grid-template-columns:1fr 1.1fr;gap:56px}}
 .cct h2{font:400 clamp(32px,6vw,48px)/1.1 'Cormorant Garamond',serif;margin:12px 0 14px}.cct h2 i{font-style:italic}
@@ -371,17 +371,17 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* store extras (sample): sale prices, sold out, new drops, copy */
 const I=a=>a.map(x=>'./img/'+x+'.jpg');
 const EXTRA={
- p01:{compare:15,imgs:I(['p01-1','p01-2']),desc:'A waved gold chain set with rose-pink heart drops. Light on the neck and easy to wear from morning to evening.'},
+ p01:{best:1,compare:15,imgs:I(['p01-1','p01-2']),desc:'A waved gold chain set with rose-pink heart drops. Light on the neck and easy to wear from morning to evening.'},
  p02:{best:1,imgs:I(['p02-1','p02-2']),desc:'Two delicate layers meet in a pear drop. Already layered for you — just clasp and go.'},
  p03:{best:1,imgs:I(['p03-1']),desc:'A coiled spiral that wraps the finger in gold. Bold enough alone, perfect for stacking.'},
  p04:{isNew:1,imgs:I(['p04-1','p04-2']),desc:'A single pear-cut stone on a fine chain. The quiet piece you will reach for every day.'},
- p05:{isNew:1,best:1,compare:10,imgs:I(['p05-1']),desc:'Stacked silver bands with a soft shine. Wear it as one statement ring.'},
+ p05:{best:1,compare:10,imgs:I(['p05-1']),desc:'Stacked silver bands with a soft shine. Wear it as one statement ring.'},
  p06:{best:1,imgs:I(['p06-1','p06-2']),desc:'Polished gold links with a secure clasp. Pairs with a watch or stacks with bangles.'},
  p07:{isNew:1,imgs:I(['p07-1','p07-2']),desc:'A crescent cuff in two tones of metal. Slips on and sits comfortably all day.'},
  p08:{soldOut:1,imgs:I(['p08-1']),desc:'A fine silver chain bracelet. Minimal, light and made for layering.'},
  p09:{isNew:1,desc:'Chunky silver links with a modern edge. The finishing touch for any outfit.'}
 };
-const ADD=[{id:'p10',name:'Pavé Link Earrings',cat:'Earrings',price:9,tone:'Gold',best:1,isNew:1,imgs:I(['p10-1']),facts:[['Stones','Pavé crystals'],['Style','Linked drop']],desc:'Polished gold links with a pavé-set drop. Catches the light every time you move.'}];
+const ADD=[{id:'p10',name:'Pavé Link Earrings',cat:'Earrings',price:9,tone:'Gold',isNew:1,imgs:I(['p10-1']),facts:[['Stones','Pavé crystals'],['Style','Linked drop']],desc:'Polished gold links with a pavé-set drop. Catches the light every time you move.'}];
 const COUPONS={WELCOME10:{pct:10,label:'10% off your first order'}};
 let all=[],cart={},coupon='';
 try{cart=JSON.parse(localStorage.getItem('sh2cart')||'{}');coupon=localStorage.getItem('sh2cpn')||''}catch(e){}
