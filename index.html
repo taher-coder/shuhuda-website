@@ -296,6 +296,19 @@ footer{font-size:11px;padding:20px 16px}
 .hdots i{width:6px;height:6px;border-radius:9px;background:var(--line);transition:width .4s var(--ease),background .4s}
 .hdots i.on{width:22px;background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.orbit,.spark{animation:none}}
+
+/* each slide is a full box: frame, rings, gem and name move together */
+.arch::before,.arch::after{display:none}
+.arch .slides{position:absolute;inset:0}
+.arch .s{position:absolute;inset:0;opacity:0;transform:translateX(16%) rotate(1.5deg) scale(1.04);transition:transform 1.3s var(--ease),opacity 1s ease;will-change:transform,opacity}
+.arch .s.cur{opacity:1;transform:none}
+.arch .s.out{opacity:0;transform:translateX(-16%) rotate(-1.5deg) scale(1.04)}
+.arch .s.reset{transition:none}
+.arch .s .box{position:absolute;inset:0;border-radius:999px 999px 22px 22px;overflow:hidden;border:1px solid rgba(217,182,107,.55);animation:float 6s ease-in-out infinite}
+.arch .s::before,.arch .s::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(217,182,107,.35);inset:-18px;animation:spin 24s linear infinite;pointer-events:none}
+.arch .s::after{inset:-38px;border-style:dashed;border-color:rgba(217,182,107,.2);animation-duration:38s;animation-direction:reverse}
+.arch .s .orbit{inset:-18px}
+.arch .s .hcap{transition:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.hero h1 .ln>span{transform:none}.arch,.eyebrow,.lead,.cta{opacity:1}}
 </style>
 <link rel="stylesheet" href="product.css">
@@ -311,7 +324,7 @@ footer{font-size:11px;padding:20px 16px}
 <div class="mov" id="mov"></div>
 <main id="top">
 <section class="hero">
-<div class="arch"><i class="orbit"></i><div class="frame" id="slides"><div class="s cur"><img src="img/heart.jpg" alt="Gold necklace with rose stones"></div></div><span class="spark a"></span><span class="spark b"></span><span class="spark c"></span><p class="hcap"><b id="hn">Heart Rose Necklace</b><span id="hc">Necklaces</span></p></div>
+<div class="arch"><div class="slides" id="slides"><div class="s cur"><i class="orbit"></i><div class="box"><img src="img/heart.jpg" alt="Gold necklace with rose stones"></div><span class="spark a"></span><span class="spark b"></span><span class="spark c"></span><p class="hcap"><b>Heart Rose Necklace</b><span>Necklaces</span></p></div></div></div>
 <div class="hdots" id="hdots"></div>
 <p class="eyebrow">Fine jewellery · Kuwait</p>
 <h1><span class="ln" style="--i:0"><span>Jewellery</span></span><span class="ln" style="--i:1"><span>that <em>shines</em></span></span><span class="ln" style="--i:2"><span>with you.</span></span></h1>
@@ -457,16 +470,14 @@ function initHero(){
  const box=document.getElementById('slides');if(!box||!all.length)return;
  const order=['p01','p03','p02','p05','p06','p07'].map(id=>all.find(p=>p.id===id)).filter(Boolean);
  const list=order.length>1?order:all.slice(0,6);
- const first=box.querySelector('.s');
- list.slice(1).forEach(p=>{const d=document.createElement('div');d.className='s';d.innerHTML=`<img src="${p.img}" alt="${p.name}">`;box.appendChild(d)});
- const slides=[...box.children],dots=document.getElementById('hdots'),hn=document.getElementById('hn'),hc=document.getElementById('hc'),cap=hn.parentNode;
+ const mk=p=>{const d=document.createElement('div');d.className='s';d.innerHTML=`<i class="orbit"></i><div class="box"><img src="${p.img}" alt="${p.name}"></div><span class="spark a"></span><span class="spark b"></span><span class="spark c"></span><p class="hcap"><b>${p.name}</b><span>${p.cat}</span></p>`;return d};
+ list.slice(1).forEach(p=>box.appendChild(mk(p)));
+ const slides=[...box.children],dots=document.getElementById('hdots');
  dots.innerHTML=slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
- hn.textContent=list[0].name;hc.textContent=list[0].cat;
  if(reduce||slides.length<2)return;
  let i=0,t;
  const go=n=>{const a=slides[i],b=slides[n];a.classList.remove('cur');a.classList.add('out');b.classList.remove('out');b.classList.add('cur');
   setTimeout(()=>{a.classList.add('reset');a.classList.remove('out');void a.offsetWidth;a.classList.remove('reset')},1400);
-  cap.classList.add('sw');setTimeout(()=>{hn.textContent=list[n].name;hc.textContent=list[n].cat;cap.classList.remove('sw')},350);
   [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===n));i=n};
  const start=()=>{clearInterval(t);t=setInterval(()=>go((i+1)%slides.length),2800)};
  start();
