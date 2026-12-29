@@ -343,6 +343,13 @@ header{top:28px!important}.menu{padding-top:100px!important}
 .pxoffer{margin:14px 0 12px;border:1.5px dashed var(--gold);border-radius:16px;padding:12px 14px}
 .pxoffer .ol{font-size:12px;color:var(--gold2);margin-bottom:8px}.pxoffer .ol b{color:var(--ink)}
 .pxoffer .cl{display:flex;align-items:center;justify-content:space-between;gap:8px}.pxoffer code{font:600 16px Inter,sans-serif;color:var(--gold2);letter-spacing:.08em}.pxoffer small{display:block;font-size:11px;color:var(--mute)}
+.it .pr{display:block;color:var(--gold2);font-size:12px;margin-top:2px}
+.sum{font-size:13px;margin-bottom:8px}.sum div{display:flex;justify-content:space-between;padding:2px 0}.sum .dis{color:#9fd59a}.sum .gt{font-weight:600;font-size:15px;border-top:1px solid var(--line);margin-top:4px;padding-top:6px;color:var(--gold2)}
+.addr{margin:4px 0 10px}.addr h4{font:600 13px Inter,sans-serif;margin:0 0 6px;color:var(--ink)}
+.addr .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}.addr .full{grid-column:1/-1}
+.addr input,.addr textarea{width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:9px 11px;font:400 13px Inter,sans-serif}
+.addr textarea{resize:none;height:44px}.addr .bad{border-color:#e59a8a}
+.df{max-height:62vh;overflow-y:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.hero h1 .ln>span{transform:none}.arch,.eyebrow,.lead,.cta{opacity:1}}
 </style>
 <link rel="stylesheet" href="product.css">
@@ -427,7 +434,13 @@ header{top:28px!important}.menu{padding-top:100px!important}
 <div class="dock" id="dock"><a class="btn" href="https://wa.me/96599163152" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
 
 <div class="ov" id="ov"></div>
-<aside class="drawer" id="drawer" aria-label="Your cart"><div class="dh"><button id="close" aria-label="Back">← Back</button><h3>Your cart</h3><span style="width:50px"></span></div><div class="items" id="items"></div><div class="df" id="df"><div class="cprog" id="cprog"></div><div class="cbox"><input id="cin" placeholder="Coupon code" autocomplete="off"><button class="cpy" id="capply">Apply</button></div><div class="cmsg" id="cmsg"></div><div class="tot"><span>Pieces</span><b id="tq">0</b></div><button class="btn" id="checkout">Send order on WhatsApp</button><button class="cont" id="cont">Continue shopping</button><p class="fine">We reply with prices and confirm your order. No payment on this page.</p></div></aside>
+<aside class="drawer" id="drawer" aria-label="Your cart"><div class="dh"><button id="close" aria-label="Back">← Back</button><h3>Your cart</h3><span style="width:50px"></span></div><div class="items" id="items"></div><div class="df" id="df"><div class="cprog" id="cprog"></div><div class="cbox"><input id="cin" placeholder="Coupon code" autocomplete="off"><button class="cpy" id="capply">Apply</button></div><div class="cmsg" id="cmsg"></div><div class="tot"><span>Pieces</span><b id="tq">0</b></div><div class="sum" id="sum"></div><div class="addr" id="addr"><h4>Delivery details</h4><div class="g">
+<input class="full" id="fn" placeholder="Full name *" autocomplete="name">
+<input class="full" id="fp" placeholder="Phone number *" inputmode="tel" autocomplete="tel">
+<input id="fa" placeholder="Area *"><input id="fb" placeholder="Block *">
+<input id="fs" placeholder="Street *"><input id="fh" placeholder="House / building *">
+<input class="full" id="fx" placeholder="Floor / apartment (optional)">
+<textarea class="full" id="fo" placeholder="Note for the shop (optional)"></textarea></div></div><button class="btn" id="checkout">Order on WhatsApp</button><button class="cont" id="cont">Continue shopping</button><p class="fine">Your order goes to our WhatsApp. We confirm it and arrange payment and delivery.</p></div></aside>
 <div class="toast" id="toast"></div>
 <section class="pp" id="pp" aria-label="Product"></section>
 <script>
@@ -463,8 +476,8 @@ const save=()=>{try{localStorage.setItem('shcart',JSON.stringify(cart))}catch(e)
 const total=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 function paint(){const n=total();$('cnum').textContent=n;$('pnum').textContent=n;$('pcart').classList.toggle('has',n>0);cbtn.classList.toggle('has',n>0);$('tq').textContent=n;
  const ids=Object.keys(cart).filter(k=>all.some(p=>p.id===k));
- items.innerHTML=ids.length?ids.map(k=>{const p=all.find(x=>x.id===k);return `<div class="it"><img src="${p.img}" alt=""><div class="n">${p.name}<small>${p.cat}</small></div><div class="qty"><button data-m="${k}">−</button><span>${cart[k]}</span><button data-p="${k}">+</button></div></div>`}).join(''):'<p class="emptyc">Your cart is empty.<br>Tap "Add to cart" on any piece.</p>';
- $('checkout').style.display=ids.length?'':'none';offerLine()}
+ items.innerHTML=ids.length?ids.map(k=>{const p=all.find(x=>x.id===k);return `<div class="it"><img src="${p.img}" alt=""><div class="n">${p.name}<small>${p.cat}</small>${p.price?`<span class="pr">${p.price} KD each</span>`:''}</div><div class="qty"><button data-m="${k}">−</button><span>${cart[k]}</span><button data-p="${k}">+</button></div></div>`}).join(''):'<p class="emptyc">Your cart is empty.<br>Tap "Add to cart" on any piece.</p>';
+ $('checkout').style.display=ids.length?'':'none';offerLine();paintSum()}
 const openC=v=>{drawer.classList.toggle('on',v);if(v)document.body.style.overflow='hidden';else if(!location.hash.startsWith('#p-'))document.body.style.overflow=''};
 cbtn.onclick=()=>{location.hash='cart'};$('pcart').onclick=()=>{location.hash='cart'};const back=()=>{history.length>1?history.back():(location.hash='')};$('close').onclick=back;$('cont').onclick=back;toast.onclick=()=>{location.hash='cart'};
 function fly(a,p,done){
@@ -495,12 +508,24 @@ function offerNow(n){return n>=3?'25% off':n===2?'15% off':''}
 function offerLine(){const n=total();const o=offerNow(n);
  $('cprog').innerHTML=n===0?'Buy 2 save 15% · Buy 3 save 25%':n===1?'Add 1 more piece to get <b>15% off</b> + free delivery':n===2?'<b>15% off</b> + free delivery unlocked · add 1 more for 25%':'<b>25% off</b> + free delivery unlocked ✦';
  const c=$('cmsg');if(coupon){c.className='cmsg ok';c.textContent=coupon+' applied · '+COUPONS[coupon];$('cin').value=coupon}}
-$('capply').onclick=()=>{const v=$('cin').value.trim().toUpperCase(),c=$('cmsg');if(COUPONS[v]){coupon=v;try{localStorage.setItem('shcoupon',v)}catch(e){}c.className='cmsg ok';c.textContent=v+' applied · '+COUPONS[v]}else{coupon='';try{localStorage.removeItem('shcoupon')}catch(e){}c.className='cmsg no';c.textContent=v?'This code is not valid':'Enter a code'}};
+$('capply').onclick=()=>{const v=$('cin').value.trim().toUpperCase(),c=$('cmsg');if(COUPONS[v]){coupon=v;try{localStorage.setItem('shcoupon',v)}catch(e){}c.className='cmsg ok';c.textContent=v+' applied · '+COUPONS[v];paintSum()}else{coupon='';try{localStorage.removeItem('shcoupon')}catch(e){}c.className='cmsg no';c.textContent=v?'This code is not valid':'Enter a code';paintSum()}};
 document.addEventListener('click',e=>{const b=e.target.closest('.cpy[data-code]');if(!b)return;const code=b.dataset.code;try{navigator.clipboard&&navigator.clipboard.writeText(code)}catch(er){}b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy code',1400);coupon=code;try{localStorage.setItem('shcoupon',code)}catch(er){}say('Code '+code+' saved for your order')});
 
 /* offers + coupon on the product (buying) page */
 const OFFER_HTML='<div class="pxoffer"><div class="ol">✦ Buy 2 <b>save 15%</b> · Buy 3 <b>save 25%</b> · Free delivery on 2+</div><div class="cl"><div><small>Coupon · 10% off first order</small><code>WELCOME10</code></div><button type="button" class="cpy" data-code="WELCOME10">Copy code</button></div></div>';
 new MutationObserver(()=>{const pp=$('pp');if(!pp)return;const b=pp.querySelector('.pxbuy,.pbody .add');if(b&&!pp.querySelector('.pxoffer'))b.insertAdjacentHTML('beforebegin',OFFER_HTML)}).observe($('pp'),{childList:true,subtree:true});
+
+const kd=n=>(Math.round(n*1000)/1000).toFixed(3).replace(/\.?0+$/,'')+' KD';
+function bill(){const ids=Object.keys(cart).filter(k=>all.some(p=>p.id===k));let sub=0,miss=0;
+ ids.forEach(k=>{const p=all.find(x=>x.id===k);if(p.price)sub+=p.price*cart[k];else miss++});
+ const n=total(),rate=n>=3?.25:n===2?.15:0,off=sub*rate,cpn=coupon?(sub-off)*.10:0;
+ return{ids,sub,rate,off,cpn,tot:sub-off-cpn,free:n>=2,miss}}
+function paintSum(){const b=bill(),el=$('sum');if(!el)return;if(!b.ids.length){el.innerHTML='';return}
+ el.innerHTML=`<div><span>Subtotal</span><span>${kd(b.sub)}</span></div>${b.rate?`<div class="dis"><span>Offer ${b.rate*100}% off</span><span>− ${kd(b.off)}</span></div>`:''}${b.cpn?`<div class="dis"><span>Coupon ${coupon}</span><span>− ${kd(b.cpn)}</span></div>`:''}<div><span>Delivery</span><span>${b.free?'Free':'Confirmed on WhatsApp'}</span></div><div class="gt"><span>Total</span><span>${kd(b.tot)}</span></div>${b.miss?'<div style="color:var(--mute);font-size:11px">Some pieces: price confirmed on WhatsApp</div>':''}`}
+
+const AF=['fn','fp','fa','fb','fs','fh','fx','fo'];
+try{const d=JSON.parse(localStorage.getItem('shaddr')||'{}');AF.forEach(k=>{if(d[k])$(k).value=d[k]})}catch(e){}
+document.addEventListener('input',e=>{if(!AF.includes(e.target.id))return;e.target.classList.remove('bad');try{const d={};AF.forEach(k=>d[k]=$(k).value);localStorage.setItem('shaddr',JSON.stringify(d))}catch(er){}});
 let tt;function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
 document.addEventListener('click',e=>{
  const a=e.target.closest('.add');
@@ -511,8 +536,15 @@ document.addEventListener('click',e=>{
  if(m){const k=m.dataset.m;cart[k]--;if(cart[k]<=0)delete cart[k];save();paint()}
  if(pl){cart[pl.dataset.p]++;save();paint()}
 });
-$('checkout').onclick=()=>{const lines=Object.keys(cart).map(k=>{const p=all.find(x=>x.id===k);return p?`- ${p.name} x ${cart[k]}`:''}).filter(Boolean).join('\n');
- window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(`Hi, I would like to order these pieces from your website:\n${lines}${offerNow(total())?`\nOffer: ${offerNow(total())} + free delivery`:''}${coupon?`\nCoupon: ${coupon}`:''}\nPlease share the prices and how to get them.`),'_blank')};
+$('checkout').onclick=()=>{const need=['fn','fp','fa','fb','fs','fh'].filter(k=>!$(k).value.trim());
+ if(need.length){need.forEach(k=>$(k).classList.add('bad'));$(need[0]).focus();say('Please fill in your delivery details');return}
+ const v=k=>$(k).value.trim();const b=bill(),base=location.origin+location.pathname;
+ const lines=b.ids.map((k,i)=>{const p=all.find(x=>x.id===k);return `${i+1}. ${p.name} x ${cart[k]}${p.price?` - ${kd(p.price)} each`:''}\n   ${base}#p-${k}`}).join('\n');
+ let t=`Hi, I would like to buy these pieces from your website:\n\n${lines}\n\nSubtotal: ${kd(b.sub)}`;
+ if(b.rate)t+=`\nOffer (${b.rate*100}% off): -${kd(b.off)}`;
+ if(b.cpn)t+=`\nCoupon ${coupon} (10% off): -${kd(b.cpn)}`;
+ t+=`\nDelivery: ${b.free?'Free':'please confirm'}\nTotal: ${kd(b.tot)}\n\nDelivery details:\nName: ${v('fn')}\nPhone: ${v('fp')}\nAddress: Area ${v('fa')}, Block ${v('fb')}, Street ${v('fs')}, House ${v('fh')}${v('fx')?', '+v('fx'):''}${v('fo')?`\nNote: ${v('fo')}`:''}\n\nPlease confirm my order.`;
+ window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(t),'_blank')};
 
 document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;e.preventDefault();const b=document.querySelector(`#chips button[data-c="${t.dataset.cat}"]`);if(b)b.click();document.getElementById('collection').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
