@@ -252,6 +252,28 @@ select{background:transparent;border:1px solid var(--line);padding:7px 10px;font
 #view{min-height:60vh;animation:fade .5s var(--ease)}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
 
+
+.tabs{display:flex;justify-content:center;gap:28px;margin-bottom:28px}
+.tabs button{font:500 14px Jost;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding-bottom:6px;border-bottom:1px solid transparent;transition:.3s}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.tabp{animation:fade .5s var(--ease)}
+.cc{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.cc{grid-template-columns:1fr 1.1fr;gap:56px}}
+.cct h2{font:400 clamp(32px,6vw,48px)/1.1 'Cormorant Garamond',serif;margin:12px 0 14px}.cct h2 i{font-style:italic}
+.cct p{color:var(--mute);margin-bottom:22px}
+.ba{position:relative;aspect-ratio:4/5;overflow:hidden;background:#fff;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bas{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.bah{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--ink);transform:translateX(-1px);pointer-events:none}
+.bah::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px;letter-spacing:4px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.bal,.bar_{position:absolute;top:12px;font:500 10px Jost;letter-spacing:.18em;text-transform:uppercase;background:var(--bg);padding:5px 9px;z-index:2}.bal{left:12px}.bar_{right:12px}
+.elev{position:relative;height:min(90vh,820px);min-height:540px;overflow:hidden;background:#111}
+.elev video{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.elev::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.6))}
+.elt{position:absolute;left:0;right:0;bottom:60px;text-align:center;color:#fff;z-index:2;padding:0 20px}
+.elt small{font-size:11px;letter-spacing:.3em}.elt h2{font:400 clamp(40px,9vw,72px)/1.05 'Cormorant Garamond',serif;margin:8px 0 22px}.elt h2 i{font-style:italic}
+.vmute{position:absolute;right:16px;top:16px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:16px}
 /* offer popup */
 .pop{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(28,26,23,.45);opacity:0;pointer-events:none;transition:opacity .4s}
 .pop.on{opacity:1;pointer-events:auto}
@@ -388,14 +410,20 @@ function home(){
  return `<section class="hero" id="hero" style="padding:0">${slides.map((s,i)=>`<div class="hs${i?'':' on'}"><img src="${img(s[0])}" alt="" ${i?'loading="lazy"':''}></div>`).join('')}
   <div class="htxt"><small id="hk">${slides[0][1]}</small><h1 id="hh">${slides[0][2]}</h1><a class="btn light" href="#/shop/all">Shop now</a></div>
   <div class="hdots" id="hd2">${slides.map((_,i)=>`<button class="${i?'':'on'}" aria-label="Slide ${i+1}"></button>`).join('')}</div></section>
- <section><div class="wrap"><div class="shead rv"><h2 class="h2">Bestselling</h2><p>The pieces our customers come back for.</p></div><div class="row">${best.map(card).join('')}</div><div style="text-align:center;margin-top:28px"><a class="link" href="#/shop/best">View all</a></div></div></section>
+ <section><div class="wrap"><div class="tabs rv"><button class="on" data-tab="best">Bestselling</button><button data-tab="new">New drops</button></div>
+  <div class="row tabp" data-p="best">${best.map(card).join('')}</div><div class="row tabp" data-p="new" hidden>${fresh.map(card).join('')}</div>
+  <div style="text-align:center;margin-top:28px"><a class="link" id="tablink" href="#/shop/best">View all</a></div></div></section>
  <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">Shop by collection</h2></div><div class="cats">${Object.entries(CATIMG).map(([c,s])=>`<a class="cat rv" href="#/shop/${c}"><img src="${img(s)}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join('')}</div></div></section>
- <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">New drops</h2><p>Just landed in store.</p></div><div class="row">${fresh.map(card).join('')}</div><div style="text-align:center;margin-top:28px"><a class="link" href="#/shop/new">View all</a></div></div></section>
  <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">Curate your look</h2><p>Three pieces, one easy gold set.</p></div>
   <div class="look"><div class="lookimg rv"><img src="./img/hero1.jpg" alt="Gold pieces worn together" loading="lazy"><span class="dot" style="left:55%;top:30%">1</span><span class="dot" style="left:52%;top:58%">2</span><span class="dot" style="left:40%;top:22%">3</span></div>
   <div class="lookl rv">${look.map((p,i)=>`<div class="li"><span class="n">${i+1}</span><a href="#/p/${p.id}"><img src="${img(p.imgs?p.imgs[0]:p.img)}" alt="" loading="lazy"></a><div><h4>${esc(p.name)}</h4><div class="n">${kd(p.price)}</div></div><button data-add="${p.id}">Add</button></div>`).join('')}
   <div class="looktot"><div><small class="up" style="font-size:11px;color:var(--mute)">The full look</small><div style="font-size:18px">${kd(look.reduce((s,p)=>s+p.price,0))}</div></div><button class="btn" data-addlook="${look.map(p=>p.id).join(',')}">Add the look</button></div></div></div></div></section>
- <section style="padding-top:0"><div class="wrap"><div class="perks rv">
+ <section style="padding-top:0"><div class="wrap"><div class="cc">
+  <div class="cct rv"><small class="up" style="font-size:11px;color:var(--gold)">Concept to creation</small><h2>Every detail,<br><i>drawn</i> with care.</h2><p>Slide to see the line drawing turn into the finished piece — every wave, stone and drop, exactly where it should be.</p><a class="btn line" href="#/p/p01">Shop this necklace</a></div>
+  <div class="ba rv" id="ba"><img src="./img/p01-1.jpg" alt="Finished Heart Rose Necklace"><div class="bas" id="bas"><img src="./img/sketch-p01.jpg" alt="Line drawing of the necklace"></div><span class="bal">Sketch</span><span class="bar_">Finished</span><i class="bah" id="bah"></i><input type="range" min="0" max="100" value="50" id="bar" aria-label="Compare sketch and finished piece"></div>
+ </div></div></section>
+ <section class="elev" style="padding:0"><video src="../video/reel4.mp4" poster="../video/reel4.jpg" muted loop playsinline autoplay preload="metadata"></video><div class="elt"><small class="up">SHUHADA</small><h2>Elevate <i>your</i> style</h2><a class="btn light" href="#/shop/all">Shop the collection</a></div><button class="vmute" id="vmute" aria-label="Sound">🔇</button></section>
+ <section style="padding-top:64px"><div class="wrap"><div class="perks rv">
   <div class="perk"><svg viewBox="0 0 32 32"><path d="M3 10h17v12H3zM20 14h5l4 4v4h-9z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><h4>Fast delivery</h4><p>1–3 days across Kuwait</p></div>
   <div class="perk"><svg viewBox="0 0 32 32"><rect x="5" y="12" width="22" height="15"/><path d="M3 8h26v4H3zM16 8v19M16 8c-3-5-8-4-7 0M16 8c3-5 8-4 7 0"/></svg><h4>Gift ready</h4><p>Every order packed with care</p></div>
   <div class="perk"><svg viewBox="0 0 32 32"><path d="M16 3 6 7v8c0 7 4 11 10 14 6-3 10-7 10-14V7z"/><path d="m11 16 4 4 7-8"/></svg><h4>Secure ordering</h4><p>We confirm every order with you</p></div>
@@ -487,11 +515,17 @@ function route(){
  v.innerHTML=html;v.style.animation='none';void v.offsetWidth;v.style.animation='';
  scrollTo({top:0,behavior:'instant'});
  document.title=(h[0]==='p'&&P(h[1])?P(h[1]).name+' | ':h[0]==='shop'&&COLL[h[1]]?COLL[h[1]][0]+' | ':'')+'SHUHADA | Gold Plated Jewellery in Kuwait';
- if(!h[0])initHero();
+ if(!h[0]){initHero();initHome()}
  const so=$('sort');if(so){so.value=sortBy;so.onchange=()=>{sortBy=so.value;route()}}
  const g=$('gal');if(g)g.onscroll=()=>{const i=Math.round(g.scrollLeft/g.offsetWidth);[...$('gdots').children].forEach((d,k)=>d.classList.toggle('on',k===i))};
  if(h[0]==='checkout')initCheckout();
  reveal();
+}
+
+function initHome(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tabp').forEach(p=>{p.hidden=p.dataset.p!==b.dataset.tab;if(!p.hidden)p.querySelectorAll('.rv').forEach(r=>r.classList.add('in'))});$('tablink').href='#/shop/'+b.dataset.tab});
+ const r=$('bar');if(r){const f=()=>{$('bas').style.clipPath=`inset(0 ${100-r.value}% 0 0)`;$('bah').style.left=r.value+'%'};r.oninput=f;f()}
+ const v=document.querySelector('.elev video'),m=$('vmute');if(v){v.play&&v.play().catch(()=>{});m.onclick=()=>{v.muted=!v.muted;m.textContent=v.muted?'🔇':'🔊'}}
 }
 function initHero(){
  const s=[...document.querySelectorAll('.hs')],dots=[...$('hd2').children];
