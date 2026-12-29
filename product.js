@@ -7,7 +7,7 @@
      tone   "Gold", "Silver", "Two-tone" ... shows the colour filter
      facts  [["Stones","Rose-pink hearts"], ...] extra rows in the details list
      spots  [[x, y, "Pear stone"], ...] tap points on the first photo, x and y in percent
-     price  "12 KWD" and size "Adjustable" ... shown in the details when filled in
+     price  12 (in KD) and size "Adjustable" ... shown in the details when filled in
      spin   ["img/spin/p03-01.webp", ...] 360 photos in order: the 360 button appears by itself */
 const pp=document.getElementById('pp');
 const PX=(()=>{
@@ -83,7 +83,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)re
 const STAR=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.translate(48,48);const g=x.createRadialGradient(0,0,0,0,0,20);g.addColorStop(0,'#fff');g.addColorStop(.3,'rgba(255,232,170,.5)');g.addColorStop(1,'rgba(255,232,170,0)');x.fillStyle=g;x.fillRect(-48,-48,96,96);for(let k=0;k<2;k++){x.rotate(k*Math.PI/2);const l=x.createLinearGradient(-46,0,46,0);l.addColorStop(0,'rgba(255,232,170,0)');l.addColorStop(.5,'#fff');l.addColorStop(1,'rgba(255,232,170,0)');x.fillStyle=l;x.beginPath();x.moveTo(-46,0);x.quadraticCurveTo(0,-2.2,46,0);x.quadraticCurveTo(0,2.2,-46,0);x.fill()}return c})();
 const ASK=['What is the price?','Is it available now?','Which sizes do you have?','Can you send me a video?'];
 function page(p){const im=pics(p),same=all.filter(x=>x.cat===p.cat&&x.id!==p.id),look=all.filter(x=>x.cat!==p.cat).sort((a,b)=>(b.tone===p.tone)-(a.tone===p.tone)),pair=[...new Map(look.map(x=>[x.cat,x])).values()].concat(look).filter((x,i,a)=>a.indexOf(x)===i).slice(0,2),next=all[(all.indexOf(p)+1)%all.length];
- const rows=[['Type',p.cat],['Colour',p.tone],...(p.facts||[]),['Size',p.size],['Price',p.price||'Ask us on WhatsApp'],['Code',p.id.toUpperCase()]].filter(r=>r[1]);
+ const rows=[['Type',p.cat],['Colour',p.tone],...(p.facts||[]),['Size',p.size],['Price',p.price?(isNaN(p.price)?p.price:p.price+' KD'):'Ask us on WhatsApp'],['Code',p.id.toUpperCase()]].filter(r=>r[1]);
  const ring=/ring/i.test(p.cat)&&!/ear/i.test(p.cat),wrist=/brace|bangle/i.test(p.cat);
  return`<div class="pxtop"><button class="pxic" id="pb" aria-label="Back">${I.back}</button><b class="pxname" aria-hidden="true">${esc(p.name)}</b><button type="button" class="pxic pxsave2" data-save="${esc(p.id)}" aria-label="Save this piece">${I.heart}</button><button type="button" class="pxic" id="pxshare" aria-label="Share">${I.share}</button><i class="pxslot"></i></div>
 <div class="pxstage" id="pxstage"><div class="gal" id="gal">${im.map((u,i)=>`<div class="${i?'':'cur'}"><img src="${esc(u)}" alt="${esc(p.name)}${i?`, view ${i+1}`:''}" draggable="false"></div>`).join('')}</div><canvas id="pxfx" aria-hidden="true"></canvas><div class="pxdark" aria-hidden="true"></div>

@@ -1,0 +1,28 @@
+/* Offer popup. Owner: Muhammad */
+.ofp{border:0;padding:0;margin:auto;background:none;color:var(--ink);width:min(400px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:visible}
+.ofp::backdrop{background:rgba(8,6,5,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:ofpf .4s both}
+.ofpin{position:relative;max-height:calc(100dvh - 32px);overflow:hidden auto;text-align:center;padding:26px 20px 20px;border-radius:22px;border:1px solid rgba(217,182,107,.45);background:radial-gradient(120% 60% at 50% 0,rgba(217,182,107,.16),transparent 70%),var(--bg2);box-shadow:0 30px 80px rgba(0,0,0,.7);animation:ofpi .6s var(--ease) both}
+.ofpin::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:ofpl 1s .25s var(--ease) both}
+.ofpin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,240,200,.16) 50%,transparent 58%);transform:translateX(-110%);animation:ofps 1.300s .5s ease-out}
+.ofpx{position:absolute;top:6px;right:6px;z-index:2;width:44px;height:44px;border:0;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}.ofpx svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round}
+.ofpgem{position:relative;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;border:1px solid rgba(217,182,107,.5);background:rgba(217,182,107,.1);display:grid;place-items:center;animation:ofpg .8s .15s var(--ease) both}
+.ofpgem svg{width:38px;fill:rgba(241,216,155,.12);stroke:var(--gold2);stroke-width:2;stroke-linejoin:round}
+.ofpgem i{position:absolute;width:16px;height:16px;background:#fff6dc;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:ofpt 2.600s 1s infinite}.ofpgem i:nth-of-type(1){top:4px;right:6px}.ofpgem i:nth-of-type(2){bottom:10px;left:2px;scale:.7;animation-delay:1.700s}.ofpgem i:nth-of-type(3){top:22px;left:14px;scale:.5;animation-delay:2.300s}
+.ofp h2{font-size:36px;line-height:1.05;margin:0 0 14px;padding:0}.ofp h2::after{display:none}.ofp h2 b{display:inline-block;min-width:2.2em;text-align:left;font-weight:600;color:var(--gold2)}
+.ofp ul{list-style:none;margin:0 0 14px;padding:0}
+.ofp li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);text-align:right;animation:ofpr .6s calc(.4s + var(--i)*.1s) var(--ease) both}
+.ofp li b{font:600 20px/1.1 'Cormorant Garamond',serif;color:var(--gold2);white-space:nowrap;text-align:left}.ofp li span{font-size:13px;color:var(--ink);opacity:.85}
+.ofpc{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1.500px dashed var(--gold);border-radius:16px;padding:10px 12px;margin-bottom:14px;animation:ofpr .6s .75s var(--ease) both}
+.ofpc span{display:block;font-size:12px;color:var(--mute)}.ofpc code{font:600 18px Inter,sans-serif;color:var(--gold2);letter-spacing:.06em}.ofpc .cpy{min-height:40px}
+.ofpb{display:grid;gap:8px;animation:ofpr .6s .85s var(--ease) both}.ofpb .btn{width:100%;min-height:48px;font-size:15px}
+.ofp :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.ofp.bye .ofpin{animation:ofpo .24s ease-in both}.ofp.bye::backdrop{animation:ofpf .24s reverse both}
+@keyframes ofpf{from{opacity:0}}
+@keyframes ofpi{from{opacity:0;transform:translateY(40px) scale(.92)}}
+@keyframes ofpo{to{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes ofpl{from{transform:scaleX(0)}}
+@keyframes ofps{to{transform:translateX(110%)}}
+@keyframes ofpg{from{opacity:0;transform:scale(.3) rotate(-90deg)}}
+@keyframes ofpr{from{opacity:0;transform:translateY(16px)}}
+@keyframes ofpt{0%,60%,100%{opacity:0;transform:scale(.2)}75%{opacity:1;transform:scale(1.100) rotate(25deg)}}
+@media(max-height:620px){.ofpgem{display:none}.ofp h2{font-size:30px}}

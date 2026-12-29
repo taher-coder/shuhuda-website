@@ -19,6 +19,9 @@
 .px .chips small{font-size:11px;opacity:.7}
 .px .grid{align-items:start}
 #more[hidden]{display:none}
+/* sits right under the offer strip (28px) and the header (52px) */
+.px .chipsw{top:80px}
+#collection{scroll-margin-top:60px}
 .px .pc{animation:none;touch-action:manipulation}
 .px .pc .ph{cursor:pointer;perspective:700px}
 .pc .ph img{position:absolute;inset:-8px 0;height:calc(100% + 16px);transform:translateY(var(--py,0));transition:opacity .9s,scale 1.4s var(--ease)}
