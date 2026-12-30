@@ -274,6 +274,42 @@ select{background:transparent;border:1px solid var(--line);padding:7px 10px;font
 .elt{position:absolute;left:0;right:0;bottom:60px;text-align:center;color:#fff;z-index:2;padding:0 20px}
 .elt small{font-size:11px;letter-spacing:.3em}.elt h2{font:400 clamp(40px,9vw,72px)/1.05 'Cormorant Garamond',serif;margin:8px 0 22px}.elt h2 i{font-style:italic}
 .vmute{position:absolute;right:16px;top:16px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:16px}
+
+.steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;list-style:none;padding:26px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.steps li{display:flex;align-items:center;gap:7px}.steps li+li::before{content:"";width:22px;height:1px;background:var(--line);margin-right:4px}
+@media(max-width:420px){.steps{font-size:10.5px;gap:4px}.steps li+li::before{width:12px}}
+.steps b{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 11px Jost}
+.steps li.on{color:var(--ink)}.steps li.on b{background:var(--ink);color:var(--bg);border-color:var(--ink)}.steps li.done b{background:var(--gold);color:#fff;border-color:var(--gold)}
+.cp{display:grid;gap:28px;padding-bottom:20px}@media(min-width:900px){.cp{grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}}
+.cphead{display:none;grid-template-columns:1fr 130px 100px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line)}
+@media(min-width:750px){.cphead{display:grid}.cphead span:nth-child(3){text-align:right}}
+.cpr{display:grid;grid-template-columns:90px 1fr;gap:6px 14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.cpi{grid-row:span 2}.cpi img{width:90px;height:112px;object-fit:cover;background:#fff}
+.cpn_ h4{font:400 13px Jost;letter-spacing:.1em;text-transform:uppercase}.cpn_ small{color:var(--mute);font-size:12px}.cpn_ .p{font-size:14px;margin:2px 0 6px}.cpn_ .p s{color:var(--mute);font-size:12px}
+.cpr .qty{height:38px;justify-self:start}.cpr .qty button{width:36px}.cpr .qty span{width:30px}
+.cpt{display:none}
+.cpr .rm{font-size:11px;color:var(--mute);text-decoration:underline;letter-spacing:.06em}
+@media(min-width:750px){.cpr{grid-template-columns:110px 1fr 130px 100px}.cpi{grid-row:auto}.cpi img{width:110px;height:136px}.cpt{display:block;text-align:right}}
+.cpfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:18px}
+.gift{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.f .gift input,.agree input{width:auto!important;padding:0;flex:none}
+.sh{font:500 13px Jost;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.trust{list-style:none;margin-top:16px;font-size:13px;color:var(--mute);display:grid;gap:4px}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cbtns .btn{padding:14px 10px}
+.ph{display:flex;border:1px solid var(--line);background:#fff}.ph span{padding:13px 10px;border-right:1px solid var(--line);color:var(--mute);font-size:15px}.ph input{border:0!important;flex:1}
+.ph:has(.bad){border-color:var(--sale)}
+.err{color:var(--sale);font-size:12px;min-height:0;display:block}.err:empty{display:none}
+.pay label span{display:grid}.pay label small{color:var(--mute);font-size:12px}.pay label:has(input:checked){border-color:var(--ink)}
+.agree{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0 6px}.agree a{text-decoration:underline}
+#place{margin-top:12px}
+.msum{grid-column:1/-1;background:var(--card);padding:0 16px}.msum summary{list-style:none;display:flex;justify-content:space-between;padding:14px 0;cursor:pointer;font-size:14px;color:var(--gold)}
+.msum summary span::after{content:" ▾"}.msumb{padding-bottom:12px}
+@media(min-width:900px){.msum{display:none}}@media(max-width:899px){.dsum{display:none}}
+.okbox{max-width:620px;margin:0 auto;text-align:center;padding:20px 0 70px}
+.okic{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 16px;animation:pop .6s var(--ease)}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}}
+.okbox h1{font:400 clamp(32px,6vw,46px) 'Cormorant Garamond',serif;margin:6px 0 10px}.okbox>p{color:var(--mute)}
+.oklist{background:var(--card);padding:20px;margin:24px 0 14px;text-align:left}
+.okbtn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 /* offer popup */
 .pop{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(28,26,23,.45);opacity:0;pointer-events:none;transition:opacity .4s}
 .pop.on{opacity:1;pointer-events:auto}
@@ -347,7 +383,7 @@ select{background:transparent;border:1px solid var(--line);padding:7px 10px;font
   <div class="fgrid">
    <div><div class="flogo">SHUHADA</div><p>Gold and silver plated jewellery for everyday wear, chosen with care in Kuwait. Pieces you can stack, gift and keep.</p>
     <div class="soc">
-     <a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c-2.7 0-3 0-4 .1C4.3 2.4 2.4 4.3 2.3 8c-.1 1-.1 1.3-.1 4s0 3 .1 4c.1 3.7 2 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.7-.1 5.6-2 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4C21.6 4.3 19.7 2.4 16 2.3c-1-.1-1.3-.1-4-.1z"/></svg></a>
+     <a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c-2.7 0-3 0-4 .1C4.3 2.4 2.4 4.3 2.3 8c-.1 1-.1 1.3-.1 4s0 3 .1 4c.1 3.7 2 5.6 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.7-.1 5.6-2 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4C21.6 4.3 19.7 2.4 16 2.3c-1-.1-1.3-.1-4-.1z"/></svg></a>
      <a href="https://wa.me/96599163152" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
     </div>
    </div>
@@ -383,9 +419,9 @@ const EXTRA={
 };
 const ADD=[{id:'p10',name:'Pavé Link Earrings',cat:'Earrings',price:9,tone:'Gold',isNew:1,imgs:I(['p10-1']),facts:[['Stones','Pavé crystals'],['Style','Linked drop']],desc:'Polished gold links with a pavé-set drop. Catches the light every time you move.'}];
 const COUPONS={WELCOME10:{pct:10,label:'10% off your first order'}};
-let all=[],cart={},coupon='';
-try{cart=JSON.parse(localStorage.getItem('sh2cart')||'{}');coupon=localStorage.getItem('sh2cpn')||''}catch(e){}
-const save=()=>{try{localStorage.setItem('sh2cart',JSON.stringify(cart));localStorage.setItem('sh2cpn',coupon)}catch(e){}};
+let all=[],cart={},coupon='',gift=false;
+try{cart=JSON.parse(localStorage.getItem('sh2cart')||'{}');coupon=localStorage.getItem('sh2cpn')||'';gift=localStorage.getItem('sh2gift')==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('sh2cart',JSON.stringify(cart));localStorage.setItem('sh2cpn',coupon);localStorage.setItem('sh2gift',gift?'1':'0')}catch(e){}};
 const kd=n=>n.toFixed(3)+' KD';
 const img=s=>s.startsWith('./')?s:'../'+s;
 const P=id=>all.find(p=>p.id===id);
@@ -430,7 +466,7 @@ function home(){
   <div class="perk"><svg viewBox="0 0 32 32"><path d="M6 24c4-8 6-16 10-16s6 8 10 16"/><circle cx="16" cy="8" r="3"/></svg><h4>Visit the store</h4><p>Shuhada Co-op Mall</p></div>
  </div></div></section>
  <section style="padding-top:0"><div class="wrap story rv"><small class="up" style="font-size:11px;color:var(--gold)">Our story</small><h2>Timeless jewellery,<br><i>effortless</i> elegance.</h2><p>SHUHADA began as a small counter in Shuhada Co-op Mall, choosing pieces we would wear ourselves. Today we bring the same care online — gold and silver plated jewellery that looks beautiful, feels light and fits every day.</p><div style="margin-top:24px"><a class="btn line" href="#/shop/all">Discover now</a></div></div></section>
- <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">@ammarpreciousjewels</h2><p>Follow us for new pieces and styling ideas.</p></div><div class="ig rv">${['./img/hero2.jpg','./img/hero3.jpg','./img/hero1.jpg','../img/p/p09-2.webp'].map(s=>`<a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="${s}" alt="" loading="lazy"></a>`).join('')}</div></div></section>`;
+ <section style="padding-top:0"><div class="wrap"><div class="shead rv"><h2 class="h2">@ammarpreciousjewels</h2><p>Follow us for new pieces and styling ideas.</p></div><div class="ig rv">${['./img/hero2.jpg','./img/hero3.jpg','./img/hero1.jpg','./img/p01-2.jpg'].map(s=>`<a href="https://www.instagram.com/ammarpreciousjewels/" target="_blank" rel="noopener" aria-label="Instagram post"><img src="${s}" alt="" loading="lazy"></a>`).join('')}</div></div></section>`;
 }
 const COLL={all:['Shop all','Every piece in one place'],best:['Bestselling','The pieces everyone asks for'],new:['New drops','Fresh pieces, just landed'],sale:['Sale','Limited time prices'],Necklaces:['Necklaces','Pendants, layers and chains'],Rings:['Rings','Stack them or wear one bold'],Bracelets:['Bracelets','Links, cuffs and chains'],Earrings:['Earrings','Drops, hoops and studs']};
 let sortBy='feat';
@@ -467,35 +503,81 @@ function product(id){
  <div class="shead rv"><h2 class="h2">You may also like</h2></div><div class="row" style="margin-bottom:60px">${rel.map(card).join('')}</div></div>`;
 }
 function bill(){
- const ids=Object.keys(cart).filter(k=>P(k));let sub=0,n=0;ids.forEach(k=>{sub+=P(k).price*cart[k];n+=cart[k]});
+ const ids=Object.keys(cart).filter(k=>P(k)&&!P(k).soldOut);let sub=0,n=0;ids.forEach(k=>{sub+=P(k).price*cart[k];n+=cart[k]});
  const disc=coupon&&COUPONS[coupon]?sub*COUPONS[coupon].pct/100:0,ship=!ids.length||sub-disc>=FREE?0:DELIV;
  return{ids,sub,n,disc,ship,tot:sub-disc+ship};
 }
+const steps=n=>`<ol class="steps">${['Cart','Details','Confirmation'].map((s,i)=>`<li class="${i<n?'done':i===n?'on':''}"><b>${i<n?'✓':i+1}</b>${s}</li>`).join('')}</ol>`;
+const pimg=p=>img(p.imgs?p.imgs[0]:p.img);
+function summaryLines(b){
+ return `<div class="tl"><span>Subtotal (${b.n} item${b.n===1?'':'s'})</span><span>${kd(b.sub)}</span></div>${b.disc?`<div class="tl d"><span>Discount · ${coupon}</span><span>− ${kd(b.disc)}</span></div>`:''}
+ <div class="tl"><span>Delivery</span><span>${b.ship?kd(b.ship):'Free'}</span></div><div class="tl g"><span>Total</span><span>KWD ${b.tot.toFixed(3)}</span></div>`;
+}
+function couponBox(){return `<div class="cpn"><input id="cin" placeholder="Discount code" value="${esc(coupon)}" autocomplete="off"><button id="capply" type="button">${coupon?'Remove':'Apply'}</button></div><div class="cmsg ${coupon?'ok':''}" id="cmsg">${coupon?'✓ '+coupon+' · '+COUPONS[coupon].label:''}</div>`}
+function bindCoupon(){const btn=$('capply');if(!btn)return;btn.onclick=()=>{if(coupon){coupon='';save();route();return}const v=$('cin').value.trim().toUpperCase();if(COUPONS[v]){coupon=v;save();route();toast('Code '+v+' applied')}else{$('cmsg').className='cmsg no';$('cmsg').textContent=v?'This code is not valid':'Enter a code'}};$('cin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();btn.click()}}}
+function cartPage(){
+ const b=bill();
+ if(!b.ids.length)return `<div class="wrap"><div class="ptitle"><h1>Your cart</h1></div><div class="empty"><p>Your cart is empty. Let's find something you'll love.</p><a class="btn" href="#/shop/all">Shop all</a></div>
+  <div class="shead"><h2 class="h2">Bestselling</h2></div><div class="row" style="margin-bottom:60px">${all.filter(p=>p.best).map(card).join('')}</div></div>`;
+ const left=FREE-(b.sub-b.disc),pct=Math.min(100,(b.sub-b.disc)/FREE*100);
+ const rec=all.filter(p=>!cart[p.id]&&!p.soldOut).slice(0,4);
+ return `<div class="wrap">${steps(0)}<div class="ptitle" style="padding-top:10px"><h1>Your cart</h1></div>
+ <div class="cp"><div>
+  <div class="cphead"><span>Product</span><span>Quantity</span><span>Total</span></div>
+  ${b.ids.map(k=>{const p=P(k);return `<div class="cpr"><a href="#/p/${k}" class="cpi"><img src="${pimg(p)}" alt=""></a>
+   <div class="cpn_"><a href="#/p/${k}"><h4>${esc(p.name)}</h4></a><small>${p.tone?esc(p.tone)+' · ':''}${p.cat}</small><div class="p">${p.compare?`<s>${kd(p.compare)}</s> `:''}${kd(p.price)}</div><button class="rm" data-rm="${k}">Remove</button></div>
+   <div class="qty"><button data-cq="${k}" data-d="-1" aria-label="Less">−</button><span>${cart[k]}</span><button data-cq="${k}" data-d="1" aria-label="More">+</button></div>
+   <div class="cpt">${kd(p.price*cart[k])}</div></div>`}).join('')}
+  <div class="cpfoot"><a class="link" href="#/shop/all">← Continue shopping</a><label class="gift"><input type="checkbox" id="giftw" ${gift?'checked':''}> Gift wrap this order (free)</label></div>
+ </div>
+ <aside class="sumbox"><h2 class="sh">Order summary</h2>
+  <div class="prog">${left>0?`Add <b>${kd(left)}</b> more for free delivery`:'You have unlocked <b>free delivery</b> ✦'}</div><div class="bar2"><i style="width:${pct}%"></i></div>
+  ${couponBox()}${summaryLines(b)}
+  <a class="btn full" style="margin-top:16px" href="#/checkout">Proceed to checkout</a>
+  <ul class="trust"><li>✓ Cash on delivery or KNET link</li><li>✓ Delivery in 1–3 days across Kuwait</li><li>✓ Exchange within 7 days</li></ul>
+  <a class="link" style="display:inline-block;margin-top:10px" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi, I need help with my order on the SHUHADA website.')}" target="_blank" rel="noopener">Need help? WhatsApp us</a>
+ </aside></div>
+ ${rec.length?`<div class="shead" style="margin-top:56px"><h2 class="h2">You may also like</h2></div><div class="row" style="margin-bottom:60px">${rec.map(card).join('')}</div>`:''}</div>`;
+}
 function checkout(){
- const b=bill();if(!b.ids.length)return `<div class="wrap empty"><p>Your cart is empty.</p><a class="btn" href="#/shop/all">Continue shopping</a></div>`;
+ const b=bill();if(!b.ids.length)return cartPage();
  let d={};try{d=JSON.parse(localStorage.getItem('sh2addr')||'{}')}catch(e){}
  const v=k=>esc(d[k]||'');
- return `<div class="wrap"><div class="ptitle" style="padding-bottom:0"><h1>Checkout</h1></div><div class="co">
+ return `<div class="wrap">${steps(1)}<div class="co">
+ <details class="msum"><summary><span>Show order summary</span><b>KWD ${b.tot.toFixed(3)}</b></summary><div class="msumb">${summaryLines(b)}</div></details>
  <form id="cof" novalidate>
-  <h2>Contact</h2><div class="f"><input class="w" name="name" placeholder="Full name *" value="${v('name')}" autocomplete="name"><input class="w" name="phone" placeholder="Phone number *" inputmode="tel" value="${v('phone')}" autocomplete="tel"><input class="w" name="email" type="email" placeholder="Email (optional)" value="${v('email')}" autocomplete="email"></div>
+  <h2>Contact</h2><div class="f"><input class="w" name="name" placeholder="Full name *" value="${v('name')}" autocomplete="name">
+   <div class="w ph"><span>+965</span><input name="phone" placeholder="Phone number (8 digits) *" inputmode="tel" maxlength="12" value="${v('phone')}" autocomplete="tel-national"></div>
+   <input class="w" name="email" type="email" placeholder="Email (optional, for your receipt)" value="${v('email')}" autocomplete="email"><small class="err w" data-err="phone"></small></div>
   <h2>Delivery address</h2><div class="f">
    <select class="w" name="gov" aria-label="Governorate">${['Capital','Hawalli','Farwaniya','Mubarak Al-Kabeer','Ahmadi','Jahra'].map(g=>`<option ${d.gov===g?'selected':''}>${g}</option>`).join('')}</select>
    <input name="area" placeholder="Area *" value="${v('area')}"><input name="block" placeholder="Block *" value="${v('block')}">
    <input name="street" placeholder="Street *" value="${v('street')}"><input name="house" placeholder="House / building *" value="${v('house')}">
-   <input class="w" name="apt" placeholder="Floor, apartment, avenue (optional)" value="${v('apt')}">
-   <textarea class="w" name="note" placeholder="Order note or gift message (optional)">${v('note')}</textarea></div>
+   <input class="w" name="apt" placeholder="Avenue, floor, apartment (optional)" value="${v('apt')}">
+   <select class="w" name="slot" aria-label="Preferred delivery time"><option>Any time</option><option ${d.slot==='Morning (9am–1pm)'?'selected':''}>Morning (9am–1pm)</option><option ${d.slot==='Afternoon (1pm–5pm)'?'selected':''}>Afternoon (1pm–5pm)</option><option ${d.slot==='Evening (5pm–9pm)'?'selected':''}>Evening (5pm–9pm)</option></select>
+   <label class="w gift"><input type="checkbox" name="gift" ${gift?'checked':''}> Gift wrap this order (free)</label>
+   <textarea class="w" name="note" placeholder="Gift message or note for the shop (optional)">${v('note')}</textarea></div>
   <h2>Payment</h2><div class="pay">
-   <label><input type="radio" name="pay" value="Cash on delivery" checked> Cash on delivery</label>
-   <label><input type="radio" name="pay" value="Payment link (KNET / card)"> KNET or card — we send you a secure payment link</label>
+   <label><input type="radio" name="pay" value="Cash on delivery" ${d.pay!=='KNET / card payment link'?'checked':''}> <span><b>Cash on delivery</b><small>Pay when your order arrives</small></span></label>
+   <label><input type="radio" name="pay" value="KNET / card payment link" ${d.pay==='KNET / card payment link'?'checked':''}> <span><b>KNET or card</b><small>We send you a secure payment link on WhatsApp</small></span></label>
   </div>
-  <button class="btn full" id="place">Place order</button>
-  <p class="note">Your order is sent to our team on WhatsApp. We confirm it with you and arrange delivery.</p>
+  <label class="agree"><input type="checkbox" name="agree" ${d.agree?'checked':''}> I agree to the <a href="#/page/shipping">delivery &amp; exchange policy</a></label><small class="err" data-err="agree"></small>
+  <button class="btn full" id="place">Place order · KWD ${b.tot.toFixed(3)}</button>
+  <p class="note">Your order goes to our team on WhatsApp. We reply to confirm it and arrange delivery.</p>
+  <a class="link" href="#/cart">← Back to cart</a>
  </form>
- <aside class="sumbox">${b.ids.map(k=>{const p=P(k);return `<div class="sl"><div class="t"><img src="${img(p.imgs?p.imgs[0]:p.img)}" alt=""><b>${cart[k]}</b></div><h4>${esc(p.name)}</h4><span>${kd(p.price*cart[k])}</span></div>`}).join('')}
-  <div class="cpn"><input id="cin" placeholder="Discount code" value="${esc(coupon)}"><button id="capply" type="button">Apply</button></div><div class="cmsg ${coupon?'ok':''}" id="cmsg">${coupon?coupon+' · '+COUPONS[coupon].label:''}</div>
-  <div class="tl"><span>Subtotal</span><span>${kd(b.sub)}</span></div>${b.disc?`<div class="tl d"><span>Discount (${coupon})</span><span>− ${kd(b.disc)}</span></div>`:''}
-  <div class="tl"><span>Delivery</span><span>${b.ship?kd(b.ship):'Free'}</span></div><div class="tl g"><span>Total</span><span>KWD ${b.tot.toFixed(3)}</span></div>
+ <aside class="sumbox dsum"><h2 class="sh">Order summary</h2>${b.ids.map(k=>{const p=P(k);return `<div class="sl"><div class="t"><img src="${pimg(p)}" alt=""><b>${cart[k]}</b></div><h4>${esc(p.name)}</h4><span>${kd(p.price*cart[k])}</span></div>`}).join('')}
+  ${couponBox()}${summaryLines(b)}
  </aside></div></div>`;
+}
+function orderPage(id){
+ let o=null;try{o=JSON.parse(localStorage.getItem('sh2orders')||'{}')[id]}catch(e){}
+ if(!o)return `<div class="wrap empty"><p>We couldn't find that order on this device.</p><a class="btn" href="#/">Back to home</a></div>`;
+ return `<div class="wrap">${steps(2)}<div class="okbox"><div class="okic">✓</div><small class="up" style="font-size:11px;color:var(--gold)">Order ${o.id}</small><h1>Thank you, ${esc(o.name.split(' ')[0])}!</h1>
+ <p>Your order has been sent to our team on WhatsApp. We'll reply shortly to confirm it and arrange delivery to ${esc(o.area)}.</p>
+ <div class="oklist">${o.items.map(i=>`<div class="sl"><div class="t"><img src="${i.img}" alt=""><b>${i.q}</b></div><h4>${esc(i.name)}</h4><span>${kd(i.total)}</span></div>`).join('')}<div class="tl g"><span>Total · ${esc(o.pay)}</span><span>KWD ${o.tot.toFixed(3)}</span></div></div>
+ <p class="note">Didn't see WhatsApp open? Tap below to send your order again.</p>
+ <div class="okbtn"><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent(o.text)}" target="_blank" rel="noopener">Send order on WhatsApp</a><a class="btn line" href="#/shop/all">Continue shopping</a></div></div></div>`;
 }
 const PAGES={
  gifts:['Gifts','<p>Every SHUHADA order is packed gift-ready. Add a gift message in the order note at checkout and we will write it by hand. Not sure what to choose? Message us on WhatsApp and we will help you pick.</p><div style="margin-top:22px"><a class="btn" href="#/shop/best">Shop bestsellers</a></div>'],
@@ -511,14 +593,14 @@ let heroT;
 function route(){
  clearInterval(heroT);closeAll();
  const h=location.hash.replace(/^#\/?/,'').split('/');const v=$('view');
- const html=h[0]==='shop'?shop(h[1]||'all'):h[0]==='p'?product(h[1]):h[0]==='checkout'?checkout():h[0]==='page'?page(h[1]):home();
+ const html=h[0]==='shop'?shop(h[1]||'all'):h[0]==='p'?product(h[1]):h[0]==='checkout'?checkout():h[0]==='cart'?cartPage():h[0]==='order'?orderPage(h[1]):h[0]==='page'?page(h[1]):home();
  v.innerHTML=html;v.style.animation='none';void v.offsetWidth;v.style.animation='';
  scrollTo({top:0,behavior:'instant'});
- document.title=(h[0]==='p'&&P(h[1])?P(h[1]).name+' | ':h[0]==='shop'&&COLL[h[1]]?COLL[h[1]][0]+' | ':'')+'SHUHADA | Gold Plated Jewellery in Kuwait';
+ document.title=(h[0]==='cart'?'Cart | ':h[0]==='checkout'?'Checkout | ':h[0]==='p'&&P(h[1])?P(h[1]).name+' | ':h[0]==='shop'&&COLL[h[1]]?COLL[h[1]][0]+' | ':'')+'SHUHADA | Gold Plated Jewellery in Kuwait';
  if(!h[0]){initHero();initHome()}
  const so=$('sort');if(so){so.value=sortBy;so.onchange=()=>{sortBy=so.value;route()}}
  const g=$('gal');if(g)g.onscroll=()=>{const i=Math.round(g.scrollLeft/g.offsetWidth);[...$('gdots').children].forEach((d,k)=>d.classList.toggle('on',k===i))};
- if(h[0]==='checkout')initCheckout();
+ if(h[0]==='checkout')initCheckout();if(h[0]==='cart'){bindCoupon();const g=$('giftw');if(g)g.onchange=()=>{gift=g.checked;save()}}
  reveal();
 }
 
@@ -543,7 +625,7 @@ function paint(){
  $('citems').innerHTML=b.ids.map(k=>{const p=P(k);return `<div class="ci"><a href="#/p/${k}"><img src="${img(p.imgs?p.imgs[0]:p.img)}" alt=""></a><div><h4>${esc(p.name)}</h4><div class="p">${kd(p.price)}</div><div class="qty"><button data-cq="${k}" data-d="-1" aria-label="Less">−</button><span>${cart[k]}</span><button data-cq="${k}" data-d="1" aria-label="More">+</button></div></div><button class="rm" data-rm="${k}">Remove</button></div>`}).join('');
  const left=FREE-b.sub,pct=Math.min(100,b.sub/FREE*100);
  $('cfoot').innerHTML=`<div class="prog">${left>0?`You are <b>${kd(left)}</b> away from free delivery`:'You have unlocked <b>free delivery</b> ✦'}</div><div class="bar2"><i style="width:${pct}%"></i></div>
- <div class="subt"><span>Subtotal</span><span>${kd(b.sub)}</span></div><small>Discount codes and delivery are added at checkout.</small><a class="btn full" href="#/checkout">Check out</a>`;
+ <div class="subt"><span>Subtotal</span><span>${kd(b.sub)}</span></div><small>Discount codes and delivery are added at checkout.</small><div class="cbtns"><a class="btn line" href="#/cart">View cart</a><a class="btn" href="#/checkout">Check out</a></div>`;
 }
 function add(id,q=1,src){const p=P(id);if(!p||p.soldOut)return;cart[id]=(cart[id]||0)+q;save();fly(src,p,()=>{paint();const c=$('cartbtn');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');toast(p.name+' added to cart')})}
 function fly(src,p,done){
@@ -558,19 +640,26 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on'
 
 /* ---------- checkout ---------- */
 function initCheckout(){
- const f=$('cof');
- f.oninput=e=>{e.target.classList.remove('bad');const d=Object.fromEntries(new FormData(f));try{localStorage.setItem('sh2addr',JSON.stringify(d))}catch(er){}};
- $('capply').onclick=()=>{const v=$('cin').value.trim().toUpperCase();if(COUPONS[v]){coupon=v;save();route();toast('Code '+v+' applied')}else{coupon='';save();$('cmsg').className='cmsg no';$('cmsg').textContent=v?'This code is not valid':'Enter a code'}};
+ bindCoupon();const f=$('cof');if(!f)return;
+ const store=()=>{const d=Object.fromEntries(new FormData(f));d.agree=f.agree.checked;try{localStorage.setItem('sh2addr',JSON.stringify(d))}catch(er){}};
+ f.oninput=e=>{e.target.classList.remove('bad');const er=f.querySelector(`[data-err="${e.target.name}"]`);if(er)er.textContent='';if(e.target.name==='gift'){gift=e.target.checked;save()}store()};
  f.onsubmit=e=>{e.preventDefault();
-  const need=['name','phone','area','block','street','house'].filter(k=>!f[k].value.trim());
-  if(need.length){need.forEach(k=>f[k].classList.add('bad'));f[need[0]].focus();toast('Please fill in the required fields');return}
+  const req=['name','phone','area','block','street','house'];let bad=req.filter(k=>!f[k].value.trim());
+  const ph=f.phone.value.replace(/\D/g,'').replace(/^965/,'');
+  if(f.phone.value.trim()&&!/^[24569]\d{7}$/.test(ph)){bad.push('phone');f.querySelector('[data-err=phone]').textContent='Please enter a valid 8-digit Kuwait number'}
+  if(f.email.value.trim()&&!/^\S+@\S+\.\S+$/.test(f.email.value.trim()))bad.push('email');
+  if(!f.agree.checked){bad.push('agree');f.querySelector('[data-err=agree]').textContent='Please accept the delivery & exchange policy'}
+  if(bad.length){bad.forEach(k=>f[k]&&f[k].classList&&f[k].classList.add('bad'));const first=f[bad[0]];first&&first.focus&&first.focus();toast('Please check the highlighted fields');return}
   const d=Object.fromEntries(new FormData(f)),b=bill(),base=location.origin+location.pathname;
+  const id='SH-'+Date.now().toString(36).slice(-5).toUpperCase();
   const lines=b.ids.map((k,i)=>{const p=P(k);return `${i+1}. ${p.name} x ${cart[k]} - ${kd(p.price*cart[k])}\n   ${base}#/p/${k}`}).join('\n');
-  let t=`Hello SHUHADA, I would like to place an order:\n\n${lines}\n\nSubtotal: ${kd(b.sub)}`;
+  let t=`Hello SHUHADA, I would like to place an order.\nOrder: ${id}\n\n${lines}\n\nSubtotal: ${kd(b.sub)}`;
   if(b.disc)t+=`\nDiscount (${coupon}): -${kd(b.disc)}`;
-  t+=`\nDelivery: ${b.ship?kd(b.ship):'Free'}\nTotal: ${kd(b.tot)}\nPayment: ${d.pay}\n\nName: ${d.name}\nPhone: ${d.phone}${d.email?`\nEmail: ${d.email}`:''}\nAddress: ${d.gov}, ${d.area}, Block ${d.block}, Street ${d.street}, House ${d.house}${d.apt?', '+d.apt:''}${d.note?`\nNote: ${d.note}`:''}\n\nPlease confirm my order.`;
+  t+=`\nDelivery: ${b.ship?kd(b.ship):'Free'}\nTotal: ${kd(b.tot)}\nPayment: ${d.pay}${gift?'\nGift wrap: Yes':''}\n\nName: ${d.name}\nPhone: +965 ${ph}${d.email?`\nEmail: ${d.email}`:''}\nAddress: ${d.gov}, ${d.area}, Block ${d.block}, Street ${d.street}, House ${d.house}${d.apt?', '+d.apt:''}\nDelivery time: ${d.slot}${d.note?`\nNote: ${d.note}`:''}\n\nPlease confirm my order.`;
+  const o={id,name:d.name,area:d.area,pay:d.pay,tot:b.tot,text:t,items:b.ids.map(k=>({name:P(k).name,q:cart[k],total:P(k).price*cart[k],img:pimg(P(k))}))};
+  try{const all_=JSON.parse(localStorage.getItem('sh2orders')||'{}');all_[id]=o;localStorage.setItem('sh2orders',JSON.stringify(all_))}catch(er){}
   window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(t),'_blank');
-  toast('Opening WhatsApp to send your order');
+  cart={};coupon='';gift=false;save();paint();location.hash='#/order/'+id;
  };
 }
 
@@ -589,8 +678,8 @@ document.addEventListener('click',e=>{
  const pq=t.closest('[data-pq]');if(pq){const s=$('pq');s.textContent=Math.max(1,+s.textContent+ +pq.dataset.pq);return}
  const aq=t.closest('[data-addq]');if(aq){add(aq.dataset.addq,+$('pq').textContent,document.querySelector('#gal img'));return}
  const by=t.closest('[data-buy]');if(by){const id=by.dataset.buy;cart[id]=(cart[id]||0)+ +$('pq').textContent;save();paint();location.hash='#/checkout';return}
- const cq=t.closest('[data-cq]');if(cq){const k=cq.dataset.cq;cart[k]+= +cq.dataset.d;if(cart[k]<1)delete cart[k];save();paint();return}
- const rm=t.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];save();paint();return}
+ const cq=t.closest('[data-cq]');if(cq){const k=cq.dataset.cq;cart[k]+= +cq.dataset.d;if(cart[k]<1)delete cart[k];save();paint();if(/^#\/(cart|checkout)/.test(location.hash))route();return}
+ const rm=t.closest('[data-rm]');if(rm){delete cart[rm.dataset.rm];save();paint();if(/^#\/(cart|checkout)/.test(location.hash))route();return}
  const go=t.closest('[data-go]');if(go){location.hash=go.dataset.go;return}
 });
 $('nform').onsubmit=e=>{e.preventDefault();e.target.reset();toast('Welcome! Use code WELCOME10 at checkout')};
@@ -602,13 +691,13 @@ addEventListener('hashchange',route);
 /* offer popup: once per visitor, after 6 seconds, never on checkout */
 (()=>{const P_=$('pop');let seen=false;try{seen=localStorage.getItem('sh2pop')==='1'}catch(e){}
  const shut=()=>{P_.classList.remove('on');document.body.style.overflow='';try{localStorage.setItem('sh2pop','1')}catch(e){}};
- if(!seen)setTimeout(()=>{if(location.hash.startsWith('#/checkout')||document.querySelector('.dr.on,.srch.on'))return;P_.classList.add('on')},6000);
+ if(!seen)setTimeout(()=>{if(/^#\/(checkout|cart|order)/.test(location.hash)||document.querySelector('.dr.on,.srch.on'))return;P_.classList.add('on')},6000);
  $('popx').onclick=shut;$('popno').onclick=shut;P_.onclick=e=>{if(e.target===P_)shut()};
  $('popf').onsubmit=e=>{e.preventDefault();const b=$('popbtn');if(b.dataset.done){coupon='WELCOME10';save();shut();toast('WELCOME10 will be applied at checkout');return}
   e.target.querySelector('input').style.display='none';$('popcode').style.display='block';b.textContent='Apply at checkout';b.dataset.done=1;try{navigator.clipboard&&navigator.clipboard.writeText('WELCOME10').catch(()=>{})}catch(er){}};
  addEventListener('keydown',e=>{if(e.key==='Escape'&&P_.classList.contains('on'))shut()});
 })();
-fetch('../products.json').then(r=>r.json()).then(d=>{all=d.map(p=>Object.assign({},p,EXTRA[p.id]||{})).concat(ADD);paint();route()}).catch(()=>{$('view').innerHTML='<p class="empty">Could not load products.</p>'});
+fetch('../products.json').then(r=>r.json()).then(d=>{all=d.filter(p=>p.id!=='p09').map(p=>Object.assign({},p,EXTRA[p.id]||{})).concat(ADD);paint();route()}).catch(()=>{$('view').innerHTML='<p class="empty">Could not load products.</p>'});
 </script>
 </body>
 </html>
